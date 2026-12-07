@@ -1,0 +1,1676 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>СОР по информатике (8 класс РК) — Решение задач в электронных таблицах</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            900: '#1e3a8a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        .math-expr {
+            font-family: 'JetBrains Mono', monospace;
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 0.5rem 0.85rem;
+            border-radius: 0.5rem;
+            display: inline-block;
+            color: #0f172a;
+            font-weight: 600;
+        }
+        @keyframes pulse-urgent { 0%, 100% { opacity: 1; } 50% { opacity: 0.6; } }
+        .timer-urgent { animation: pulse-urgent 1s infinite; }
+        .no-select {
+            -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased selection:bg-brand-100 selection:text-brand-900">
+
+    <!-- Top Navigation / Header -->
+    <header id="app-header" class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center font-bold text-base shadow-sm shrink-0">
+                    fx
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="font-bold text-slate-900 text-sm sm:text-base leading-tight">СОР • Информатика 8 класс (РК)</h1>
+                        <span id="header-variant-badge" class="hidden sm:inline-block px-2 py-0.5 rounded bg-slate-100 border border-slate-200 font-mono text-xs font-bold text-slate-700">VAR-0000</span>
+                    </div>
+                    <p class="text-xs text-slate-500 hidden sm:block">2 четверть • Раздел 2: Решение задач в электронных таблицах</p>
+                </div>
+            </div>
+
+            <div id="header-quiz-controls" class="hidden flex items-center gap-2 sm:gap-3">
+                <button onclick="openDictionaryModal()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-800 text-xs font-semibold transition cursor-pointer" title="Открыть справочник функций">
+                    <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                    </svg>
+                    <span class="hidden sm:inline">Справочник</span>
+                </button>
+
+                <div id="anticheat-pill" class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold" title="Мониторинг вкладок активен">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span>Защита: <span id="violation-counter-header">0</span>/3</span>
+                </div>
+
+                <div class="hidden lg:flex flex-col items-end">
+                    <span id="header-student-info" class="text-xs font-medium text-slate-700">Ученик</span>
+                    <span id="header-progress-text" class="text-xs text-slate-500">Готово: 0 из 20</span>
+                </div>
+
+                <div id="timer-badge" class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 border border-slate-200 font-mono font-bold text-slate-800 text-sm sm:text-base">
+                    <svg class="w-4 h-4 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <span id="timer-display">35:00</span>
+                </div>
+
+                <button onclick="openFinishModal()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white text-xs sm:text-sm font-semibold transition shadow-sm cursor-pointer">
+                    Завершить
+                </button>
+            </div>
+        </div>
+        <div id="top-progress-container" class="hidden w-full h-1 bg-slate-100">
+            <div id="top-progress-bar" class="h-full bg-brand-600 transition-all duration-300" style="width: 0%"></div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+        <!-- ================= 1. START SCREEN ================= -->
+        <section id="start-screen" class="max-w-3xl mx-auto">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="bg-gradient-to-r from-brand-700 via-brand-600 to-indigo-600 px-6 py-8 sm:px-10 sm:py-10 text-white">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-xs font-medium">
+                            ГОСО РК • 2 четверть • Суммативное оценивание за раздел (СОР№2)
+                        </span>
+                        <span id="start-variant-preview" class="px-3 py-1 rounded-full bg-slate-900/40 font-mono text-xs font-bold tracking-wider">
+                            Учитель: kundyztoleugazy@gmail.com
+                        </span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2">
+                        Раздел 2: Решение задач в электронных таблицах
+                    </h2>
+                    <p class="text-brand-100 text-sm sm:text-base max-w-2xl">
+                        Математические, логические и статистические функции электронных таблиц, а также моделирование процессов и основы ИИ.
+                    </p>
+                </div>
+
+                <div class="p-6 sm:p-10 space-y-7">
+                    <div class="grid grid-cols-3 gap-3 sm:gap-4">
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 text-center">
+                            <div class="text-2xl sm:text-3xl font-extrabold text-brand-600">20</div>
+                            <div class="text-xs sm:text-sm text-slate-600 font-medium mt-1">заданий</div>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 text-center">
+                            <div class="text-2xl sm:text-3xl font-extrabold text-indigo-600">35</div>
+                            <div class="text-xs sm:text-sm text-slate-600 font-medium mt-1">минут</div>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 text-center">
+                            <div class="text-2xl sm:text-3xl font-extrabold text-emerald-600">20</div>
+                            <div class="text-xs sm:text-sm text-slate-600 font-medium mt-1">макс. баллов</div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="flex items-center justify-between gap-3 p-4 rounded-2xl bg-indigo-50/80 border border-indigo-200">
+                            <div class="flex items-start gap-2.5">
+                                <div class="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 mt-0.5">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-indigo-950 text-xs sm:text-sm">Справочник функций</h4>
+                                    <p class="text-[11px] text-indigo-800 mt-0.5">СУММ, ABS, КОРЕНЬ, ЕСЛИ, СРЗНАЧ и другие.</p>
+                                </div>
+                            </div>
+                            <button type="button" onclick="openDictionaryModal()" class="px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shrink-0 transition cursor-pointer">
+                                Открыть
+                            </button>
+                        </div>
+
+                        <div class="flex items-center justify-between gap-3 p-4 rounded-2xl bg-emerald-50/80 border border-emerald-200">
+                            <div class="flex items-start gap-2.5">
+                                <div class="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 mt-0.5">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-emerald-950 text-xs sm:text-sm">Журнал результатов</h4>
+                                    <p class="text-[11px] text-emerald-800 mt-0.5">Локальная копия оценок (<span id="saved-count-badge">0</span>).</p>
+                                </div>
+                            </div>
+                            <button type="button" onclick="openJournalModal()" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shrink-0 transition cursor-pointer">
+                                Журнал
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="p-4 sm:p-5 rounded-2xl bg-amber-50/90 border border-amber-200 space-y-2.5">
+                        <div class="flex items-center gap-2 text-amber-900 font-bold text-sm">
+                            <svg class="w-5 h-5 text-amber-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                            </svg>
+                            <span>Правила проведения СОР (Контроль фокуса)</span>
+                        </div>
+                        <ul class="text-xs sm:text-sm text-amber-800 space-y-1.5 pl-7 list-disc">
+                            <li>Тест запускается в <strong>полноэкранном режиме</strong>.</li>
+                            <li><strong>Запрещено</strong> переключать вкладки, сворачивать окно или открывать сторонние приложения.</li>
+                            <li>При <strong>3-м нарушении</strong> работа <strong>автоматически завершается и сдаётся</strong> с отправкой результата в таблицу учителя (<span class="font-mono text-xs">kundyztoleugazy@gmail.com</span>).</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Спецификация целей обучения (20 заданий × 1 балл = 20 баллов)</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <div class="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-100 text-xs">
+                                <span class="px-2 py-0.5 rounded bg-blue-100 text-blue-800 font-mono font-bold shrink-0">8.2.2.1</span>
+                                <span class="text-slate-700">Математические функции: 4 задания × 1 б. = <strong>4.0 б.</strong></span>
+                            </div>
+                            <div class="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-100 text-xs">
+                                <span class="px-2 py-0.5 rounded bg-purple-100 text-purple-800 font-mono font-bold shrink-0">8.2.2.2</span>
+                                <span class="text-slate-700">Логические функции: 4 задания × 1 б. = <strong>4.0 б.</strong></span>
+                            </div>
+                            <div class="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-100 text-xs">
+                                <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-mono font-bold shrink-0">8.2.2.3</span>
+                                <span class="text-slate-700">Статистические функции: 4 задания × 1 б. = <strong>4.0 б.</strong></span>
+                            </div>
+                            <div class="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-100 text-xs">
+                                <span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 font-mono font-bold shrink-0">8.3.3.1</span>
+                                <span class="text-slate-700">ИИ и признаки данных: 4 задания × 1 б. = <strong>4.0 б.</strong></span>
+                            </div>
+                            <div class="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-100 text-xs sm:col-span-2">
+                                <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-mono font-bold shrink-0">8.3.2.1</span>
+                                <span class="text-slate-700">Моделирование процессов в электронных таблицах: 4 задания × 1 б. = <strong>4.0 б.</strong></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-2 border-t border-slate-200">
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5">
+                            <div class="sm:col-span-2">
+                                <label for="student-name" class="block text-sm font-semibold text-slate-700 mb-1.5">Фамилия и Имя ученика</label>
+                                <input type="text" id="student-name" placeholder="Например: Алихан Сериков" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 outline-none transition text-sm">
+                            </div>
+                            <div>
+                                <label for="student-class" class="block text-sm font-semibold text-slate-700 mb-1.5">Класс</label>
+                                <select id="student-class" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 outline-none transition text-sm bg-white">
+                                    <option value="8 «А»">8 «А»</option>
+                                    <option value="8 «Б»">8 «Б»</option>
+                                    <option value="8 «В»">8 «В»</option>
+                                    <option value="8 «Г»">8 «Г»</option>
+                                    <option value="8 «Д»">8 «Д»</option>
+                                    <option value="8 класс">8 класс</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div id="start-error" class="hidden mb-4 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm">
+                            Пожалуйста, введите фамилию и имя перед началом работы.
+                        </div>
+
+                        <button onclick="startQuiz()" class="w-full py-3.5 px-6 rounded-xl bg-brand-600 hover:bg-brand-700 active:scale-[0.99] text-white font-bold text-base shadow-md shadow-brand-600/20 transition flex items-center justify-center gap-2 cursor-pointer">
+                            <span>Сгенерировать вариант и начать</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 2. QUIZ SCREEN ================= -->
+        <section id="quiz-screen" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-start no-select">
+
+            <div class="lg:col-span-8 space-y-4">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-8">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span id="q-number-badge" class="px-3 py-1 rounded-lg bg-brand-600 text-white font-bold text-sm">
+                                Вопрос 1 из 20
+                            </span>
+                            <span id="q-objective-badge" class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 border border-blue-200/60 font-mono font-semibold text-xs">
+                                8.2.2.1
+                            </span>
+                            <span id="q-points-badge" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200/70 font-mono font-bold text-xs">
+                                1 балл
+                            </span>
+                            <span id="q-type-badge" class="hidden px-2.5 py-1 rounded-lg bg-purple-50 text-purple-700 border border-purple-200/70 font-semibold text-xs">
+                                Соответствие
+                            </span>
+                        </div>
+                        <span id="q-difficulty-badge" class="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">
+                            Базовый уровень
+                        </span>
+                    </div>
+
+                    <div id="question-content" class="space-y-4"></div>
+
+                    <div id="options-container" class="mt-6 space-y-3"></div>
+                </div>
+
+                <div class="flex items-center justify-between gap-3">
+                    <button id="prev-btn" onclick="prevQuestion()" class="px-4 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 disabled:opacity-40 disabled:pointer-events-none text-slate-700 font-semibold text-sm flex items-center gap-2 transition shadow-sm cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                        </svg>
+                        <span>Назад</span>
+                    </button>
+
+                    <button onclick="clearCurrentAnswer()" class="px-3 py-2 text-xs font-medium text-slate-500 hover:text-slate-800 transition cursor-pointer">
+                        Сбросить ответ
+                    </button>
+
+                    <button id="next-btn" onclick="nextQuestion()" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm flex items-center gap-2 transition shadow-sm cursor-pointer">
+                        <span id="next-btn-text">Далее</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <aside class="lg:col-span-4 space-y-4 lg:sticky lg:top-24">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="font-bold text-slate-900 text-sm">Навигация по заданиям</h3>
+                        <span id="sidebar-answered-count" class="text-xs font-semibold text-brand-600 bg-brand-50 px-2 py-0.5 rounded-md">0 / 20</span>
+                    </div>
+
+                    <div id="question-grid" class="grid grid-cols-5 gap-1.5"></div>
+
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
+                        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-brand-600 inline-block"></span> Текущий</span>
+                        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-emerald-100 border border-emerald-300 inline-block"></span> Готово</span>
+                        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-amber-100 border border-amber-300 inline-block"></span> В процессе</span>
+                        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-slate-100 border border-slate-200 inline-block"></span> Пусто</span>
+                    </div>
+                </div>
+            </aside>
+        </section>
+
+        <!-- ================= 3. RESULTS SCREEN ================= -->
+        <section id="results-screen" class="hidden max-w-4xl mx-auto space-y-6">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="bg-slate-900 px-6 py-8 sm:px-10 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2 mb-1">
+                            <span class="text-xs font-bold uppercase tracking-wider text-brand-400">Результаты СОР • 8 класс РК</span>
+                            <span id="res-variant-badge" class="px-2 py-0.5 rounded bg-white/15 font-mono text-xs font-bold text-white">VAR-0000</span>
+                        </div>
+                        <h2 id="res-student-name" class="text-2xl sm:text-3xl font-extrabold">Ученик</h2>
+                        <p id="res-meta" class="text-slate-400 text-sm mt-1">Затраченное время: 14:20</p>
+                    </div>
+
+                    <div class="flex items-center gap-4 bg-white/10 backdrop-blur-sm px-6 py-4 rounded-2xl border border-white/10">
+                        <div class="text-right">
+                            <div class="text-xs text-slate-300 font-medium">Набрано баллов</div>
+                            <div class="text-3xl sm:text-4xl font-extrabold text-white">
+                                <span id="res-score">0</span><span class="text-lg text-slate-400 font-normal"> / 20</span>
+                            </div>
+                        </div>
+                        <div id="res-percent-badge" class="w-16 h-16 rounded-2xl bg-emerald-500 text-white flex items-center justify-center font-extrabold text-xl shadow-lg">
+                            0%
+                        </div>
+                    </div>
+                </div>
+
+                <div id="res-proctor-banner" class="px-6 py-3.5 bg-emerald-50 border-b border-emerald-200 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+                    <div class="flex items-center gap-2">
+                        <span id="res-proctor-icon" class="text-base">🛡️</span>
+                        <span id="res-proctor-status" class="font-semibold text-emerald-900">Нарушений режима тестирования не зафиксировано (0/3).</span>
+                    </div>
+                    <span id="res-proctor-timestamps" class="font-mono text-xs text-slate-600"></span>
+                </div>
+
+                <div class="p-6 sm:p-8 space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <h3 class="text-sm font-bold uppercase tracking-wider text-slate-500">Анализ по целям обучения ГОСО РК</h3>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button onclick="openJournalModal()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 transition cursor-pointer shadow-xs">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                </svg>
+                                <span>Журнал учителя</span>
+                            </button>
+                            <button onclick="copyTeacherReport()" class="px-3.5 py-2 rounded-xl bg-brand-50 hover:bg-brand-100 border border-brand-200 text-brand-800 text-xs font-bold flex items-center gap-1.5 transition cursor-pointer">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path>
+                                </svg>
+                                <span id="copy-report-text">Скопировать отчёт</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="sync-status-banner" class="p-3.5 rounded-xl bg-emerald-50/80 border border-emerald-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <div class="flex items-center gap-2 text-emerald-950">
+                            <span id="sync-dot" class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                            <span>Таблица учителя: <strong class="font-mono select-all">kundyztoleugazy@gmail.com</strong></span>
+                        </div>
+                        <span id="sync-status-text" class="font-semibold text-emerald-700">⏳ Отправка в таблицу учителя...</span>
+                    </div>
+
+                    <div id="objectives-breakdown" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
+                <div class="flex items-center gap-2">
+                    <button id="filter-all" onclick="filterReview('all')" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-900 text-white cursor-pointer">
+                        Все вопросы (20)
+                    </button>
+                    <button id="filter-wrong" onclick="filterReview('wrong')" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
+                        Только ошибки (<span id="wrong-count">0</span>)
+                    </button>
+                </div>
+
+                <button onclick="restartQuiz()" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-semibold transition flex items-center gap-2 cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                    </svg>
+                    <span>Новый случайный вариант</span>
+                </button>
+            </div>
+
+            <div id="review-list" class="space-y-4"></div>
+        </section>
+
+    </main>
+
+    <!-- Finish Confirmation Modal -->
+    <div id="finish-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 space-y-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center font-bold text-lg shrink-0">!</div>
+                <h3 class="text-lg font-bold text-slate-900">Завершить выполнение СОР?</h3>
+            </div>
+            <p id="modal-summary-text" class="text-sm text-slate-600 leading-relaxed">
+                Вы ответили на X из 20 вопросов.
+            </p>
+            <div class="flex items-center justify-end gap-2.5 pt-2">
+                <button onclick="closeFinishModal()" class="px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-sm font-semibold cursor-pointer">
+                    Вернуться к тесту
+                </button>
+                <button onclick="submitQuiz('manual')" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm cursor-pointer">
+                    Сдать работу
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dictionary / Reference Modal -->
+    <div id="dictionary-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="px-6 py-4 bg-indigo-600 text-white flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <span class="text-xl">📘</span>
+                    <h3 class="font-bold text-base sm:text-lg">Справочник функций электронных таблиц (8 класс РК)</h3>
+                </div>
+                <button onclick="closeDictionaryModal()" class="w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 flex items-center justify-center text-white font-bold cursor-pointer">✕</button>
+            </div>
+            <div class="p-6 overflow-y-auto space-y-4 text-xs sm:text-sm text-slate-700">
+                <div class="text-xs font-bold uppercase tracking-wider text-blue-700">Математические функции</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                        <div class="font-bold text-slate-900 mb-1">СУММ(диапазон)</div>
+                        <p class="text-xs text-slate-600">Складывает все числа в указанном диапазоне ячеек. Пример: <code class="font-mono">=СУММ(A1:A3)</code>.</p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                        <div class="font-bold text-slate-900 mb-1">ABS(число)</div>
+                        <p class="text-xs text-slate-600">Возвращает модуль (абсолютное значение) числа — без учёта знака «минус».</p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                        <div class="font-bold text-slate-900 mb-1">КОРЕНЬ(число)</div>
+                        <p class="text-xs text-slate-600">Вычисляет квадратный корень числа (число должно быть неотрицательным).</p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                        <div class="font-bold text-slate-900 mb-1">СТЕПЕНЬ(число; степень)</div>
+                        <p class="text-xs text-slate-600">Возводит число в указанную степень.</p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 sm:col-span-2">
+                        <div class="font-bold text-slate-900 mb-1">СУММЕСЛИ(диапазон; условие; [диапазон_суммирования])</div>
+                        <p class="text-xs text-slate-600">Суммирует только те значения, которые удовлетворяют заданному условию.</p>
+                    </div>
+                </div>
+
+                <div class="text-xs font-bold uppercase tracking-wider text-purple-700 pt-2">Логические функции</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 sm:col-span-2">
+                        <div class="font-bold text-slate-900 mb-1">ЕСЛИ(условие; значение_если_истина; значение_если_ложь)</div>
+                        <p class="text-xs text-slate-600">Проверяет условие и возвращает одно из двух указанных значений.</p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                        <div class="font-bold text-slate-900 mb-1">И(условие1; условие2; …)</div>
+                        <p class="text-xs text-slate-600">Возвращает ИСТИНА, только если <strong>все</strong> условия истинны.</p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                        <div class="font-bold text-slate-900 mb-1">ИЛИ(условие1; условие2; …)</div>
+                        <p class="text-xs text-slate-600">Возвращает ИСТИНА, если <strong>хотя бы одно</strong> условие истинно.</p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 sm:col-span-2">
+                        <div class="font-bold text-slate-900 mb-1">НЕ(условие)</div>
+                        <p class="text-xs text-slate-600">Меняет значение ИСТИНА на ЛОЖЬ и наоборот.</p>
+                    </div>
+                </div>
+
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 pt-2">Статистические функции</div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                        <div class="font-bold text-slate-900 mb-1">СРЗНАЧ(диапазон)</div>
+                        <p class="text-xs text-slate-600">Среднее арифметическое значений диапазона.</p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                        <div class="font-bold text-slate-900 mb-1">МАКС(диапазон)</div>
+                        <p class="text-xs text-slate-600">Наибольшее значение в диапазоне.</p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                        <div class="font-bold text-slate-900 mb-1">МИН(диапазон)</div>
+                        <p class="text-xs text-slate-600">Наименьшее значение в диапазоне.</p>
+                    </div>
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-900">
+                    <strong>Модель ИИ и признаки данных:</strong> модель ИИ строит предсказание или классификацию, опираясь на <strong>признаки</strong> — измеримые характеристики объекта (например, площадь и этаж для цены квартиры). Чем полнее и качественнее данные, тем точнее модель.
+                </div>
+            </div>
+            <div class="px-6 py-3 bg-slate-50 border-t border-slate-200 flex justify-end">
+                <button onclick="closeDictionaryModal()" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold cursor-pointer">Понятно</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Teacher Journal Modal -->
+    <div id="journal-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-6xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="px-6 py-4 bg-emerald-700 text-white flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-xl">📊</span>
+                        <h3 class="font-bold text-base sm:text-lg">Журнал результатов (локальная копия на устройстве)</h3>
+                    </div>
+                    <p id="journal-storage-status" class="text-xs text-emerald-100 mt-0.5">Синхронизация с Google Таблицей активна • Учитель: kundyztoleugazy@gmail.com</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="exportJournalCSV()" class="px-3.5 py-2 rounded-xl bg-white text-emerald-800 hover:bg-emerald-50 text-xs font-bold flex items-center gap-1.5 transition cursor-pointer shadow-xs">
+                        <span>⬇ Скачать CSV (Excel)</span>
+                    </button>
+                    <button onclick="closeJournalModal()" class="w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 flex items-center justify-center text-white font-bold cursor-pointer">✕</button>
+                </div>
+            </div>
+
+            <div class="px-6 py-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2 flex-grow sm:flex-grow-0">
+                    <input type="text" id="journal-search" oninput="renderJournalTable()" placeholder="Поиск по ФИО ученика..." class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm outline-none focus:border-emerald-600 w-full sm:w-64">
+                    <select id="journal-class-filter" onchange="renderJournalTable()" class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm outline-none focus:border-emerald-600">
+                        <option value="ALL">Все классы</option>
+                        <option value="8 «А»">8 «А»</option>
+                        <option value="8 «Б»">8 «Б»</option>
+                        <option value="8 «В»">8 «В»</option>
+                        <option value="8 «Г»">8 «Г»</option>
+                        <option value="8 «Д»">8 «Д»</option>
+                        <option value="8 класс">8 класс</option>
+                    </select>
+                </div>
+                <span id="journal-total-summary" class="text-xs font-semibold text-slate-600">Показано записей: 0</span>
+            </div>
+
+            <div id="journal-table-wrapper" class="p-4 sm:p-6 overflow-auto flex-grow"></div>
+
+            <div class="px-6 py-3 bg-slate-50 border-t border-slate-200 flex flex-wrap justify-between items-center gap-2 text-xs text-slate-500">
+                <span>Почта учителя: <strong class="font-mono text-slate-700">kundyztoleugazy@gmail.com</strong> • Результаты автоматически отправляются в Google Таблицу.</span>
+                <button onclick="closeJournalModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-semibold cursor-pointer">Закрыть</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Anti-Cheat Warning Modal -->
+    <div id="anticheat-modal" class="hidden fixed inset-0 z-50 bg-rose-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border-2 border-rose-500 space-y-4">
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center font-extrabold text-2xl shrink-0">⚠️</div>
+                <div>
+                    <span id="ac-violation-badge" class="px-2 py-0.5 rounded bg-rose-600 text-white font-mono text-xs font-bold">НАРУШЕНИЕ №1 ИЗ 3</span>
+                    <h3 class="text-lg font-extrabold text-slate-900 mt-1">Зафиксирован выход со страницы!</h3>
+                </div>
+            </div>
+            <p id="ac-violation-desc" class="text-sm text-slate-700 leading-relaxed">
+                Переключение вкладок и сворачивание окна запрещены во время выполнения СОР.
+            </p>
+            <div class="pt-2">
+                <button onclick="acknowledgeViolation()" class="w-full py-3 px-5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold shadow-md cursor-pointer">
+                    Вернуться в полноэкранный режим
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results storage module: Google Sheets Apps Script + localStorage fallback -->
+    <script>
+        const TEACHER_LABEL = "kundyztoleugazy@gmail.com";
+        const LOCAL_STORAGE_KEY = "sor8_r2_results_v1";
+        const GOOGLE_SHEETS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbyU5GipOlmnha8A6g4Otz2N66gin7SXqrhKd6phRvLXPXHMzj6QhwSFgqAzN0eSxcstHg/exec";
+
+        window.savedResultsList = [];
+
+        function loadLocalResults() {
+            try {
+                const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) window.savedResultsList = parsed;
+                }
+            } catch (e) {
+                console.warn("Не удалось прочитать локальный журнал:", e);
+            }
+        }
+
+        function saveLocalResults() {
+            try {
+                localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(window.savedResultsList));
+            } catch (e) {
+                console.warn("Не удалось сохранить локальный журнал:", e);
+            }
+        }
+
+        function mergeAndSortResults(items) {
+            const byId = new Map();
+            for (const rec of window.savedResultsList) {
+                if (rec.attemptId) byId.set(rec.attemptId, rec);
+            }
+            for (const item of items) {
+                const key = item.attemptId || item.id;
+                if (key) byId.set(key, item);
+            }
+            const merged = Array.from(byId.values());
+            merged.sort((a, b) => (b.timestampMs || 0) - (a.timestampMs || 0));
+            window.savedResultsList = merged;
+            saveLocalResults();
+            updateSavedCountUI();
+            const modal = document.getElementById('journal-modal');
+            if (modal && !modal.classList.contains('hidden') && typeof window.renderJournalTable === 'function') {
+                window.renderJournalTable();
+            }
+        }
+
+        function updateSavedCountUI() {
+            const badge = document.getElementById('saved-count-badge');
+            if (badge) badge.textContent = window.savedResultsList.length;
+        }
+
+        function initResultsStorage() {
+            loadLocalResults();
+            updateSavedCountUI();
+        }
+
+        initResultsStorage();
+
+        window.saveResultRecord = async function (record) {
+            const attemptId = record.attemptId || `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+            const fullRecord = { ...record, attemptId, teacherEmail: TEACHER_LABEL };
+
+            mergeAndSortResults([fullRecord]);
+
+            const syncText = document.getElementById('sync-status-text');
+            const syncDot = document.getElementById('sync-dot');
+
+            if (syncText) {
+                syncText.textContent = "⏳ Отправка результата в таблицу учителя...";
+                syncText.className = "font-semibold text-amber-700";
+            }
+
+            try {
+                await fetch(GOOGLE_SHEETS_WEBAPP_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        studentName: fullRecord.studentName,
+                        studentClass: fullRecord.studentClass,
+                        variant: fullRecord.variantCode,
+                        score: `${fullRecord.score} / ${fullRecord.maxScore}`,
+                        percent: `${fullRecord.percentage}%`,
+                        violations: `${fullRecord.violations}/3`,
+                        timeSpent: fullRecord.timeSpent,
+                        dateFormatted: fullRecord.dateFormatted
+                    })
+                });
+
+                if (syncText) {
+                    syncText.textContent = "✓ Отправлено в таблицу учителя";
+                    syncText.className = "font-semibold text-emerald-700";
+                }
+                if (syncDot) {
+                    syncDot.classList.remove('animate-pulse');
+                }
+            } catch (err) {
+                console.warn("Ошибка отправки в Google Таблицу:", err);
+                if (syncText) {
+                    syncText.textContent = "⚠️ Сохранено локально (проверьте интернет или скопируйте отчёт)";
+                    syncText.className = "font-semibold text-rose-700";
+                }
+                if (syncDot) {
+                    syncDot.className = "w-2 h-2 rounded-full bg-rose-500";
+                }
+            }
+        };
+    </script>
+
+    <script>
+        const TEACHER_EMAIL = "kundyztoleugazy@gmail.com";
+
+        function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+        function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+        function shuffle(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function buildMCQ({ objective, points = 1, difficulty, text, formula = null, table = null, correctOption, distractors, explanation }) {
+            const uniqueDistractors = [...new Set(distractors)].filter(d => d !== correctOption).slice(0, 3);
+            const allOptions = shuffle([correctOption, ...uniqueDistractors]);
+            const correctIndex = allOptions.indexOf(correctOption);
+            return { type: 'mcq', points, objective, difficulty, text, formula, table, options: allOptions, correct: correctIndex, explanation };
+        }
+
+        function buildMatchingQuestion({ objective, points = 1, difficulty, text, pairs, explanation }) {
+            const rightPool = shuffle(pairs.map(p => p.right));
+            return { type: 'matching', points, objective, difficulty, text, pairs, rightPool, explanation };
+        }
+
+        function generateUniqueTestSet() {
+            const generated = [];
+
+            // ============ 8.2.2.1 Математические функции (4 × 1 б. = 4.0 б.) ============
+            (() => {
+                const a = randInt(10, 60), b = randInt(5, 40), c = randInt(1, 30);
+                const sum = a + b + c;
+                generated.push(buildMCQ({
+                    objective: "8.2.2.1",
+                    difficulty: "Базовый",
+                    text: `В ячейках электронной таблицы записаны числа: <strong>A1 = ${a}, A2 = ${b}, A3 = ${c}</strong>. Чему будет равен результат формулы:`,
+                    formula: "=СУММ(A1:A3)",
+                    correctOption: String(sum),
+                    distractors: [String(a + b), String(sum - 5), String(sum + 10)],
+                    explanation: `Функция СУММ() складывает все числа в диапазоне: ${a} + ${b} + ${c} = ${sum}.`
+                }));
+            })();
+
+            (() => {
+                const neg = -randInt(5, 45);
+                const absVal = Math.abs(neg);
+                generated.push(buildMCQ({
+                    objective: "8.2.2.1",
+                    difficulty: "Базовый",
+                    text: `В ячейке A1 записано число <strong>${neg}</strong>. Чему будет равен результат формулы:`,
+                    formula: "=ABS(A1)",
+                    correctOption: String(absVal),
+                    distractors: [String(neg), String(absVal + 1), "0"],
+                    explanation: `Функция ABS() возвращает модуль числа (убирает знак «минус»): ABS(${neg}) = ${absVal}.`
+                }));
+            })();
+
+            (() => {
+                if (randInt(0, 1) === 0) {
+                    const squares = [16, 25, 36, 49, 64, 81, 100, 121, 144];
+                    const n = pick(squares);
+                    const root = Math.sqrt(n);
+                    generated.push(buildMCQ({
+                        objective: "8.2.2.1",
+                        difficulty: "Базовый",
+                        text: `В ячейке A1 записано число <strong>${n}</strong>. Чему будет равен результат формулы:`,
+                        formula: "=КОРЕНЬ(A1)",
+                        correctOption: String(root),
+                        distractors: [String(root + 1), String(root - 1), String(n / 2)],
+                        explanation: `Функция КОРЕНЬ() вычисляет квадратный корень: √${n} = ${root}.`
+                    }));
+                } else {
+                    const base = randInt(2, 5), exp = randInt(2, 3);
+                    const val = Math.pow(base, exp);
+                    generated.push(buildMCQ({
+                        objective: "8.2.2.1",
+                        difficulty: "Средний",
+                        text: `В ячейках A1 = <strong>${base}</strong>, A2 = <strong>${exp}</strong>. Чему будет равен результат формулы:`,
+                        formula: "=СТЕПЕНЬ(A1;A2)",
+                        correctOption: String(val),
+                        distractors: [String(base * exp), String(val + base), String(Math.max(1, val - exp))],
+                        explanation: `Функция СТЕПЕНЬ(число;степень) возводит число в степень: ${base}^${exp} = ${val}.`
+                    }));
+                }
+            })();
+
+            (() => {
+                generated.push(buildMatchingQuestion({
+                    objective: "8.2.2.1",
+                    difficulty: "Средний",
+                    text: "Установите соответствие между математическими функциями электронных таблиц и их назначением:",
+                    pairs: [
+                        { left: "СУММ()", right: "Складывает все числа в указанном диапазоне ячеек" },
+                        { left: "ABS()", right: "Возвращает модуль (абсолютное значение) числа без учёта знака" },
+                        { left: "КОРЕНЬ()", right: "Вычисляет квадратный корень числа" },
+                        { left: "СТЕПЕНЬ()", right: "Возводит число в указанную степень" },
+                        { left: "СУММЕСЛИ()", right: "Суммирует только значения, удовлетворяющие заданному условию" }
+                    ],
+                    explanation: "Это базовые математические функции электронных таблиц для вычислений над числовыми данными."
+                }));
+            })();
+
+            // ============ 8.2.2.2 Логические функции (4 × 1 б. = 4.0 б.) ============
+            (() => {
+                const score = randInt(30, 95);
+                const pass = score >= 50;
+                generated.push(buildMCQ({
+                    objective: "8.2.2.2",
+                    difficulty: "Базовый",
+                    text: `В ячейке A1 записан балл ученика <strong>${score}</strong>. Проходной балл — 50. Чему будет равен результат формулы:`,
+                    formula: `=ЕСЛИ(A1>=50;"Зачёт";"Незачёт")`,
+                    correctOption: pass ? "Зачёт" : "Незачёт",
+                    distractors: [pass ? "Незачёт" : "Зачёт", "ИСТИНА", "ЛОЖЬ"],
+                    explanation: `Функция ЕСЛИ() проверяет условие A1>=50 (${score}>=50 — ${pass ? "истина" : "ложь"}) и возвращает «${pass ? "Зачёт" : "Незачёт"}».`
+                }));
+            })();
+
+            (() => {
+                const x = randInt(1, 20), y = randInt(1, 20);
+                const c1 = x > 5, c2 = y < 15;
+                const result = c1 && c2;
+                generated.push(buildMCQ({
+                    objective: "8.2.2.2",
+                    difficulty: "Средний",
+                    text: `В ячейках A1 = <strong>${x}</strong>, A2 = <strong>${y}</strong>. Чему будет равен результат формулы:`,
+                    formula: "=И(A1>5; A2<15)",
+                    correctOption: result ? "ИСТИНА" : "ЛОЖЬ",
+                    distractors: [result ? "ЛОЖЬ" : "ИСТИНА", "Ошибка в формуле", "0"],
+                    explanation: `Функция И() возвращает ИСТИНА, только если оба условия истинны: (${x}>5)=${c1 ? "ИСТИНА" : "ЛОЖЬ"}, (${y}<15)=${c2 ? "ИСТИНА" : "ЛОЖЬ"}. Итог: ${result ? "ИСТИНА" : "ЛОЖЬ"}.`
+                }));
+            })();
+
+            (() => {
+                const x = randInt(1, 20), y = randInt(1, 20);
+                const c1 = x > 15, c2 = y > 15;
+                const result = c1 || c2;
+                generated.push(buildMCQ({
+                    objective: "8.2.2.2",
+                    difficulty: "Средний",
+                    text: `В ячейках A1 = <strong>${x}</strong>, A2 = <strong>${y}</strong>. Чему будет равен результат формулы:`,
+                    formula: "=ИЛИ(A1>15; A2>15)",
+                    correctOption: result ? "ИСТИНА" : "ЛОЖЬ",
+                    distractors: [result ? "ЛОЖЬ" : "ИСТИНА", "Ошибка в формуле", "1"],
+                    explanation: `Функция ИЛИ() возвращает ИСТИНА, если хотя бы одно условие истинно: (${x}>15)=${c1 ? "ИСТИНА" : "ЛОЖЬ"}, (${y}>15)=${c2 ? "ИСТИНА" : "ЛОЖЬ"}. Итог: ${result ? "ИСТИНА" : "ЛОЖЬ"}.`
+                }));
+            })();
+
+            (() => {
+                generated.push(buildMatchingQuestion({
+                    objective: "8.2.2.2",
+                    difficulty: "Средний",
+                    text: "Установите соответствие между логическими функциями электронных таблиц и их назначением:",
+                    pairs: [
+                        { left: "ЕСЛИ()", right: "Проверяет условие и возвращает одно из двух указанных значений" },
+                        { left: "И()", right: "Возвращает ИСТИНА, только если все условия истинны" },
+                        { left: "ИЛИ()", right: "Возвращает ИСТИНА, если хотя бы одно условие истинно" },
+                        { left: "НЕ()", right: "Меняет значение ИСТИНА на ЛОЖЬ и наоборот" }
+                    ],
+                    explanation: "Логические функции обрабатывают условия и возвращают логическое значение либо заданный результат."
+                }));
+            })();
+
+            // ============ 8.2.2.3 Статистические функции (4 × 1 б. = 4.0 б.) ============
+            (() => {
+                const vals = [randInt(2, 10), randInt(2, 10), randInt(2, 10), randInt(2, 10)].map(v => v * 10);
+                const avg = vals.reduce((s, v) => s + v, 0) / vals.length;
+                generated.push(buildMCQ({
+                    objective: "8.2.2.3",
+                    difficulty: "Базовый",
+                    text: `В диапазоне A1:A4 записаны числа: <strong>${vals.join(", ")}</strong>. Чему будет равен результат формулы:`,
+                    formula: "=СРЗНАЧ(A1:A4)",
+                    correctOption: String(avg),
+                    distractors: [String(Math.max(...vals)), String(Math.min(...vals)), String(vals.reduce((s, v) => s + v, 0))],
+                    explanation: `Функция СРЗНАЧ() вычисляет среднее арифметическое: (${vals.join(" + ")}) / ${vals.length} = ${avg}.`
+                }));
+            })();
+
+            (() => {
+                const vals = Array.from({ length: 5 }, () => randInt(10, 99));
+                const maxV = Math.max(...vals);
+                generated.push(buildMCQ({
+                    objective: "8.2.2.3",
+                    difficulty: "Базовый",
+                    text: `В диапазоне A1:A5 записаны числа: <strong>${vals.join(", ")}</strong>. Чему будет равен результат формулы:`,
+                    formula: "=МАКС(A1:A5)",
+                    correctOption: String(maxV),
+                    distractors: shuffle(vals.filter(v => v !== maxV)).slice(0, 3).map(String),
+                    explanation: `Функция МАКС() возвращает наибольшее значение из диапазона: ${maxV}.`
+                }));
+            })();
+
+            (() => {
+                const vals = Array.from({ length: 5 }, () => randInt(10, 99));
+                const minV = Math.min(...vals);
+                generated.push(buildMCQ({
+                    objective: "8.2.2.3",
+                    difficulty: "Базовый",
+                    text: `В диапазоне A1:A5 записаны числа: <strong>${vals.join(", ")}</strong>. Чему будет равен результат формулы:`,
+                    formula: "=МИН(A1:A5)",
+                    correctOption: String(minV),
+                    distractors: shuffle(vals.filter(v => v !== minV)).slice(0, 3).map(String),
+                    explanation: `Функция МИН() возвращает наименьшее значение из диапазона: ${minV}.`
+                }));
+            })();
+
+            (() => {
+                generated.push(buildMatchingQuestion({
+                    objective: "8.2.2.3",
+                    difficulty: "Средний",
+                    text: "Установите соответствие между задачей и функцией, которая поможет её решить:",
+                    pairs: [
+                        { left: "Найти самый высокий балл в классе", right: "МАКС()" },
+                        { left: "Найти самый низкий балл в классе", right: "МИН()" },
+                        { left: "Найти средний балл по классу", right: "СРЗНАЧ()" },
+                        { left: "Сложить баллы всех учеников класса", right: "СУММ()" }
+                    ],
+                    explanation: "Статистические функции (СРЗНАЧ, МАКС, МИН) позволяют быстро анализировать числовые данные в таблице."
+                }));
+            })();
+
+            // ============ 8.3.3.1 ИИ и признаки данных (4 × 1 б. = 4.0 б.) ============
+            (() => {
+                const variants = [
+                    {
+                        text: "Модель ИИ для определения спама в письмах анализирует наличие ссылок, количество восклицательных знаков и частоту слов «выигрыш», «бесплатно». Что в этом примере является <strong>признаками данных</strong> для модели?",
+                        ans: "Характеристики письма (ссылки, восклицательные знаки, частота слов), на основе которых модель делает вывод",
+                        d: ["Итоговый ответ модели: «спам» или «не спам»", "Код программы, реализующей модель", "Название почтового сервиса"],
+                        e: "Признаки — это измеримые характеристики объекта, которые модель использует как входные данные для принятия решения."
+                    },
+                    {
+                        text: "Для предсказания цены квартиры модель ИИ использует площадь, этаж, район и год постройки. Как называются эти четыре показателя в терминах модели ИИ?",
+                        ans: "Признаки (входные данные) модели",
+                        d: ["Результат классификации", "Алгоритм обучения модели", "Интерфейс программы"],
+                        e: "Площадь, этаж, район и год постройки — это признаки: данные, на основе которых модель строит предсказание."
+                    }
+                ];
+                const v = pick(variants);
+                generated.push(buildMCQ({ objective: "8.3.3.1", difficulty: "Средний", text: v.text, correctOption: v.ans, distractors: v.d, explanation: v.e }));
+            })();
+
+            (() => {
+                const variants = [
+                    {
+                        text: "Модель ИИ по фотографии определяет: «кот» или «собака». Какую задачу она решает?",
+                        ans: "Классификацию — относит объект к одной из заданных категорий",
+                        d: ["Предсказание числового значения (регрессию)", "Хранение данных в таблице", "Сортировку файлов на диске"],
+                        e: "Отнесение объекта к одной из заранее известных категорий — это задача классификации."
+                    },
+                    {
+                        text: "Модель ИИ по данным о прошлых покупках прогнозирует сумму следующей покупки клиента в тенге. Какую задачу она решает?",
+                        ans: "Предсказание числового значения",
+                        d: ["Классификацию по категориям", "Шифрование данных", "Поиск информации в интернете"],
+                        e: "Если результат — конкретное число (сумма в тенге), модель решает задачу предсказания числового значения."
+                    }
+                ];
+                const v = pick(variants);
+                generated.push(buildMCQ({ objective: "8.3.3.1", difficulty: "Средний", text: v.text, correctOption: v.ans, distractors: v.d, explanation: v.e }));
+            })();
+
+            (() => {
+                generated.push(buildMCQ({
+                    objective: "8.3.3.1",
+                    difficulty: "Средний",
+                    text: "Из обучающих данных модели ИИ, предсказывающей урожайность пшеницы, удалили важный признак — количество осадков. Как это, скорее всего, повлияет на качество предсказаний модели?",
+                    correctOption: "Качество предсказаний, скорее всего, ухудшится",
+                    distractors: ["Качество предсказаний точно улучшится", "Модель будет работать быстрее, а точность не изменится", "Ничего не изменится"],
+                    explanation: "Признаки — это данные, на которых модель строит предсказание. Потеря важного признака обычно снижает точность модели."
+                }));
+            })();
+
+            (() => {
+                generated.push(buildMCQ({
+                    objective: "8.3.3.1",
+                    difficulty: "Базовый",
+                    text: "Какой набор данных лучше всего подойдёт в качестве признаков для модели ИИ, предсказывающей урожайность пшеницы на поле?",
+                    correctOption: "Количество осадков, температура воздуха, тип почвы, площадь поля",
+                    distractors: ["Имя фермера, цвет трактора, день недели посева", "Логотип компании-производителя удобрений", "Название сорта чая, который пьёт агроном"],
+                    explanation: "Признаками должны быть данные, реально влияющие на результат, а не случайные факты."
+                }));
+            })();
+
+            // ============ 8.3.2.1 Моделирование процессов в таблицах (4 × 1 б. = 4.0 б.) ============
+            (() => {
+                generated.push(buildMCQ({
+                    objective: "8.3.2.1",
+                    difficulty: "Средний",
+                    text: "Школьник построил в электронной таблице модель расходов семьи на месяц, используя данные только за один — самый дешёвый — месяц года. Почему такая модель может давать неточный прогноз на весь год?",
+                    correctOption: "Потому что модель построена на неполных данных — учтён только один, нетипичный месяц",
+                    distractors: ["Потому что в таблице слишком много столбцов", "Потому что в формуле использована функция СУММ", "Потому что в электронных таблицах нельзя считать деньги"],
+                    explanation: "Результат модели напрямую зависит от качества и полноты данных, на которых она построена."
+                }));
+            })();
+
+            (() => {
+                generated.push(buildMCQ({
+                    objective: "8.3.2.1",
+                    difficulty: "Средний",
+                    text: "В электронной таблице построена модель роста растения по дням на основе данных всего за 3 дня наблюдений. Что нужно сделать, чтобы повысить точность этой модели?",
+                    correctOption: "Собрать больше данных за более длительный период наблюдений",
+                    distractors: ["Удалить часть данных, чтобы таблица была компактнее", "Использовать данные только за один день", "Изменить цвет ячеек в таблице"],
+                    explanation: "Чем больше качественных и полных данных использовано для построения модели, тем точнее она описывает реальный процесс."
+                }));
+            })();
+
+            (() => {
+                generated.push(buildMCQ({
+                    objective: "8.3.2.1",
+                    difficulty: "Средний",
+                    text: "Для моделирования остывания чая в электронной таблице записывали температуру каждые 5 минут. Часть измерений была внесена с ошибками. Как это повлияет на модель?",
+                    correctOption: "Модель даст неточный результат — её качество зависит от качества введённых данных",
+                    distractors: ["Это никак не повлияет на точность модели", "Таблица сама исправит ошибочные данные", "Таблица перестанет открываться"],
+                    explanation: "Результат модели в электронной таблице напрямую зависит от качества исходных данных."
+                }));
+            })();
+
+            (() => {
+                generated.push(buildMCQ({
+                    objective: "8.3.2.1",
+                    difficulty: "Базовый",
+                    text: "Учитель хочет построить в электронной таблице модель зависимости среднего балла класса от количества часов, потраченных учениками на домашнюю подготовку. Какие данные обязательно нужны для такой модели?",
+                    correctOption: "Данные о часах подготовки и соответствующих оценках каждого ученика",
+                    distractors: ["Только список имён учеников класса", "Только дата проведения урока", "Только номер учебного кабинета"],
+                    explanation: "Модель зависимости строится на основе пар связанных данных — часов подготовки и полученных оценок."
+                }));
+            })();
+
+            return shuffle(generated).map((q, index) => ({ ...q, id: index + 1 }));
+        }
+
+        const TOTAL_TIME_SECONDS = 35 * 60;
+        const MAX_VIOLATIONS = 3;
+
+        let questionsData = [];
+        let currentIndex = 0;
+        let userAnswers = [];
+        let timeRemaining = TOTAL_TIME_SECONDS;
+        let timerInterval = null;
+        let studentName = "";
+        let studentClass = "";
+        let variantCode = "";
+        let isQuizActive = false;
+
+        let violationCount = 0;
+        let violationLogs = [];
+        let lastViolationTime = 0;
+        let submissionReason = "manual";
+
+        function enterFullscreenSafe() {
+            const elem = document.documentElement;
+            if (elem.requestFullscreen) elem.requestFullscreen().catch(() => {});
+            else if (elem.webkitRequestFullscreen) elem.webkitRequestFullscreen();
+        }
+
+        function exitFullscreenSafe() {
+            if (document.fullscreenElement || document.webkitFullscreenElement) {
+                if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
+                else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+            }
+        }
+
+        function triggerViolation(reasonText) {
+            if (!isQuizActive) return;
+            const now = Date.now();
+            if (now - lastViolationTime < 1500) return;
+            lastViolationTime = now;
+
+            violationCount++;
+            const timeStr = new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+            violationLogs.push(`${timeStr} (${reasonText})`);
+
+            document.getElementById('violation-counter-header').textContent = violationCount;
+            const pill = document.getElementById('anticheat-pill');
+            pill.className = "hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-50 border border-rose-300 text-rose-800 text-xs font-bold";
+
+            if (violationCount >= MAX_VIOLATIONS) {
+                document.getElementById('anticheat-modal').classList.add('hidden');
+                submitQuiz('anticheat');
+                return;
+            }
+
+            document.getElementById('ac-violation-badge').textContent = `НАРУШЕНИЕ №${violationCount} ИЗ ${MAX_VIOLATIONS}`;
+            document.getElementById('ac-violation-desc').innerHTML = `
+                Причина: <strong>${reasonText}</strong>.<br>
+                Осталось предупреждений: <strong>${MAX_VIOLATIONS - violationCount}</strong>. При достижении ${MAX_VIOLATIONS} нарушений работа будет автоматически заблокирована и сохранена в журнал учителя.
+            `;
+            document.getElementById('anticheat-modal').classList.remove('hidden');
+        }
+
+        function acknowledgeViolation() {
+            document.getElementById('anticheat-modal').classList.add('hidden');
+            enterFullscreenSafe();
+        }
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden && isQuizActive) triggerViolation("Переключение вкладки или сворачивание браузера");
+        });
+        window.addEventListener('blur', () => { if (isQuizActive) triggerViolation("Потеря фокуса окна теста"); });
+        document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && isQuizActive) triggerViolation("Выход из полноэкранного режима"); });
+        document.addEventListener('contextmenu', (e) => { if (isQuizActive) e.preventDefault(); });
+        document.addEventListener('keydown', (e) => {
+            if (!isQuizActive) return;
+            const tag = e.target.tagName.toLowerCase();
+            const isEditable = tag === 'input' || tag === 'textarea';
+            if (
+                e.key === 'F12' ||
+                (e.ctrlKey && e.shiftKey && ['I', 'J', 'C'].includes(e.key.toUpperCase())) ||
+                (e.ctrlKey && ['U', 'S', 'P'].includes(e.key.toUpperCase())) ||
+                (!isEditable && e.ctrlKey && ['C', 'X', 'A'].includes(e.key.toUpperCase()))
+            ) e.preventDefault();
+        });
+
+        function openDictionaryModal() { document.getElementById('dictionary-modal').classList.remove('hidden'); }
+        function closeDictionaryModal() { document.getElementById('dictionary-modal').classList.add('hidden'); }
+        function openJournalModal() { renderJournalTable(); document.getElementById('journal-modal').classList.remove('hidden'); }
+        function closeJournalModal() { document.getElementById('journal-modal').classList.add('hidden'); }
+
+        window.renderJournalTable = function () {
+            const wrapper = document.getElementById('journal-table-wrapper');
+            const searchQuery = (document.getElementById('journal-search').value || '').trim().toLowerCase();
+            const classFilter = document.getElementById('journal-class-filter').value;
+
+            const records = (window.savedResultsList || []).filter(rec => {
+                const matchName = !searchQuery || (rec.studentName || '').toLowerCase().includes(searchQuery);
+                const matchClass = classFilter === 'ALL' || rec.studentClass === classFilter;
+                return matchName && matchClass;
+            });
+
+            document.getElementById('journal-total-summary').textContent = `Показано записей: ${records.length} из ${(window.savedResultsList || []).length}`;
+
+            if (records.length === 0) {
+                wrapper.innerHTML = `
+                    <div class="text-center py-12 px-4 bg-slate-50 rounded-2xl border border-dashed border-slate-300">
+                        <div class="text-3xl mb-2">📋</div>
+                        <h4 class="font-bold text-slate-800 text-sm">Записей пока нет</h4>
+                        <p class="text-xs text-slate-500 mt-1">После завершения работы учеником его баллы и аналитика по целям обучения автоматически появятся в этом журнале.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            wrapper.innerHTML = `
+                <table class="w-full text-left border-collapse border border-slate-200 text-xs sm:text-sm">
+                    <thead class="bg-slate-100 text-slate-700 font-bold">
+                        <tr>
+                            <th class="border border-slate-200 py-2.5 px-3">Ученик</th>
+                            <th class="border border-slate-200 py-2.5 px-2.5 text-center">Класс</th>
+                            <th class="border border-slate-200 py-2.5 px-2.5 text-center">Дата / Время</th>
+                            <th class="border border-slate-200 py-2.5 px-2.5 text-center">Вариант</th>
+                            <th class="border border-slate-200 py-2.5 px-2.5 text-center bg-emerald-50 text-emerald-900">Балл</th>
+                            <th class="border border-slate-200 py-2.5 px-2 text-center">8.2.2.1</th>
+                            <th class="border border-slate-200 py-2.5 px-2 text-center">8.2.2.2</th>
+                            <th class="border border-slate-200 py-2.5 px-2 text-center">8.2.2.3</th>
+                            <th class="border border-slate-200 py-2.5 px-2 text-center">8.3.3.1</th>
+                            <th class="border border-slate-200 py-2.5 px-2 text-center">8.3.2.1</th>
+                            <th class="border border-slate-200 py-2.5 px-2.5 text-center">Контроль</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${records.map(r => {
+                            const pctBadge = r.percentage >= 85 ? 'bg-emerald-100 text-emerald-800' : (r.percentage >= 60 ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800');
+                            const violBadge = r.violations === 0
+                                ? '<span class="text-emerald-700 font-semibold">0/3</span>'
+                                : `<span class="px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 font-bold">${r.violations}/3</span>`;
+                            return `
+                                <tr class="hover:bg-slate-50">
+                                    <td class="border border-slate-200 py-2 px-3 font-semibold text-slate-900">${r.studentName}</td>
+                                    <td class="border border-slate-200 py-2 px-2.5 text-center">${r.studentClass}</td>
+                                    <td class="border border-slate-200 py-2 px-2.5 text-center font-mono text-xs text-slate-500">${r.dateFormatted}<br><span class="text-[11px]">(${r.timeSpent})</span></td>
+                                    <td class="border border-slate-200 py-2 px-2.5 text-center font-mono text-xs">${r.variantCode}</td>
+                                    <td class="border border-slate-200 py-2 px-2.5 text-center font-bold">
+                                        ${r.score} / 20 <span class="ml-1 px-1.5 py-0.5 rounded text-xs ${pctBadge}">${r.percentage}%</span>
+                                    </td>
+                                    <td class="border border-slate-200 py-2 px-2 text-center font-mono text-xs">${r.obj1}/4</td>
+                                    <td class="border border-slate-200 py-2 px-2 text-center font-mono text-xs">${r.obj2}/4</td>
+                                    <td class="border border-slate-200 py-2 px-2 text-center font-mono text-xs">${r.obj3}/4</td>
+                                    <td class="border border-slate-200 py-2 px-2 text-center font-mono text-xs">${r.obj4}/4</td>
+                                    <td class="border border-slate-200 py-2 px-2 text-center font-mono text-xs">${r.obj5}/4</td>
+                                    <td class="border border-slate-200 py-2 px-2.5 text-center text-xs">${violBadge}</td>
+                                </tr>
+                            `;
+                        }).join('')}
+                    </tbody>
+                </table>
+            `;
+        };
+
+        function exportJournalCSV() {
+            const records = window.savedResultsList || [];
+            if (records.length === 0) return;
+
+            const headers = ["Учитель", "ФИО ученика", "Класс", "Дата и время", "Вариант", "Затрачено времени", "Баллы (из 20)", "Процент (%)", "8.2.2.1", "8.2.2.2", "8.2.2.3", "8.3.3.1", "8.3.2.1", "Нарушения вкладок"];
+            const rows = records.map(r => [
+                `"${TEACHER_EMAIL}"`,
+                `"${(r.studentName || '').replace(/"/g, '""')}"`,
+                `"${r.studentClass}"`,
+                `"${r.dateFormatted}"`,
+                `"${r.variantCode}"`,
+                `"${r.timeSpent}"`,
+                r.score, r.percentage, r.obj1, r.obj2, r.obj3, r.obj4, r.obj5, r.violations
+            ]);
+
+            const csvContent = "\uFEFF" + [headers.join(";"), ...rows.map(e => e.join(";"))].join("\n");
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `СОР2_Информатика_8класс_${new Date().toISOString().slice(0, 10)}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            updateTimerDisplay();
+            timerInterval = setInterval(() => {
+                timeRemaining--;
+                updateTimerDisplay();
+                if (timeRemaining <= 0) { clearInterval(timerInterval); submitQuiz('timeout'); }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const mins = Math.floor(Math.max(0, timeRemaining) / 60);
+            const secs = Math.max(0, timeRemaining) % 60;
+            const formatted = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+            const displayEl = document.getElementById('timer-display');
+            const badgeEl = document.getElementById('timer-badge');
+            displayEl.textContent = formatted;
+            if (timeRemaining <= 180) {
+                badgeEl.className = "flex items-center gap-2 px-3 py-1.5 rounded-xl bg-rose-50 border border-rose-300 font-mono font-bold text-rose-700 text-sm sm:text-base timer-urgent";
+            } else {
+                badgeEl.className = "flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 border border-slate-200 font-mono font-bold text-slate-800 text-sm sm:text-base";
+            }
+        }
+
+        function startQuiz() {
+            const nameInput = document.getElementById('student-name').value.trim();
+            const classSelect = document.getElementById('student-class').value;
+            const errorBox = document.getElementById('start-error');
+
+            if (!nameInput) {
+                errorBox.classList.remove('hidden');
+                document.getElementById('student-name').focus();
+                return;
+            }
+            errorBox.classList.add('hidden');
+
+            studentName = nameInput;
+            studentClass = classSelect;
+            variantCode = `VAR-${randInt(1000, 9999)}`;
+
+            questionsData = generateUniqueTestSet();
+            userAnswers = questionsData.map(q => q.type === 'matching' ? new Array(q.pairs.length).fill("") : null);
+
+            timeRemaining = TOTAL_TIME_SECONDS;
+            currentIndex = 0;
+            violationCount = 0;
+            violationLogs = [];
+            isQuizActive = true;
+
+            enterFullscreenSafe();
+
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+            document.getElementById('header-quiz-controls').classList.remove('hidden');
+            document.getElementById('top-progress-container').classList.remove('hidden');
+
+            const varBadge = document.getElementById('header-variant-badge');
+            varBadge.textContent = variantCode;
+            varBadge.classList.remove('hidden');
+
+            document.getElementById('header-student-info').textContent = `${studentName} (${studentClass})`;
+            document.getElementById('violation-counter-header').textContent = "0";
+            document.getElementById('anticheat-pill').className = "hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold";
+
+            renderQuestionGrid();
+            renderQuestion(0);
+            updateProgressUI();
+            startTimer();
+        }
+
+        function getQuestionStatus(idx) {
+            const q = questionsData[idx];
+            const ans = userAnswers[idx];
+            if (q.type === 'mcq') return ans !== null ? 'complete' : 'empty';
+            if (q.type === 'matching') {
+                const filledCount = ans.filter(v => v !== "").length;
+                if (filledCount === 0) return 'empty';
+                return filledCount === q.pairs.length ? 'complete' : 'partial';
+            }
+            return 'empty';
+        }
+
+        function evaluateQuestionCorrectness(q, ans) {
+            if (q.type === 'mcq') return ans === q.correct;
+            if (q.type === 'matching') {
+                if (!Array.isArray(ans) || ans.length !== q.pairs.length) return false;
+                return q.pairs.every((p, i) => ans[i] === p.right);
+            }
+            return false;
+        }
+
+        function formatPts(val) { return Number.isInteger(val) ? String(val) : val.toFixed(1); }
+
+        function renderQuestion(index) {
+            currentIndex = index;
+            const q = questionsData[index];
+
+            document.getElementById('q-number-badge').textContent = `Вопрос ${q.id} из ${questionsData.length}`;
+            document.getElementById('q-objective-badge').textContent = `Цель: ${q.objective}`;
+            document.getElementById('q-points-badge').textContent = `${formatPts(q.points)} балл`;
+
+            const typeBadge = document.getElementById('q-type-badge');
+            if (q.type === 'matching') {
+                typeBadge.textContent = 'Соответствие';
+                typeBadge.classList.remove('hidden');
+            } else {
+                typeBadge.classList.add('hidden');
+            }
+
+            const diffBadge = document.getElementById('q-difficulty-badge');
+            diffBadge.textContent = `${q.difficulty} уровень`;
+            diffBadge.className = q.difficulty === "Средний"
+                ? "text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200/70"
+                : "text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 text-slate-600";
+
+            let contentHTML = `<p class="text-base sm:text-lg text-slate-800 leading-relaxed">${q.text}</p>`;
+            if (q.formula) contentHTML += `<div class="pt-1"><div class="math-expr text-base sm:text-lg">${q.formula}</div></div>`;
+            if (q.table) contentHTML += q.table;
+            document.getElementById('question-content').innerHTML = contentHTML;
+
+            const optionsContainer = document.getElementById('options-container');
+
+            if (q.type === 'mcq') {
+                const letters = ['A', 'B', 'C', 'D'];
+                optionsContainer.innerHTML = q.options.map((opt, optIdx) => {
+                    const isSelected = userAnswers[index] === optIdx;
+                    const baseClasses = isSelected ? "border-brand-600 bg-brand-50/70 ring-2 ring-brand-600/20" : "border-slate-200 hover:border-brand-300 hover:bg-slate-50";
+                    const letterClasses = isSelected ? "bg-brand-600 text-white border-brand-600" : "bg-white text-slate-600 border-slate-300 group-hover:border-brand-400";
+                    return `
+                        <button onclick="selectOption(${optIdx})" class="group w-full text-left p-3.5 sm:p-4 rounded-xl border ${baseClasses} transition flex items-center gap-3.5 cursor-pointer">
+                            <span class="w-8 h-8 rounded-lg border ${letterClasses} font-mono font-bold text-sm flex items-center justify-center shrink-0 transition">${letters[optIdx]}</span>
+                            <span class="text-sm sm:text-base font-medium text-slate-800">${opt}</span>
+                        </button>
+                    `;
+                }).join('');
+            } else if (q.type === 'matching') {
+                const curMatches = userAnswers[index];
+                optionsContainer.innerHTML = `
+                    <div class="space-y-3">
+                        ${q.pairs.map((pair, pIdx) => `
+                            <div class="p-3.5 sm:p-4 rounded-xl bg-slate-50 border border-slate-200 grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+                                <div class="md:col-span-5 font-mono font-bold text-sm text-slate-900 bg-white px-3 py-2 rounded-lg border border-slate-200">${pIdx + 1}. ${pair.left}</div>
+                                <div class="md:col-span-1 text-center text-slate-400 font-bold hidden md:block">→</div>
+                                <div class="md:col-span-6">
+                                    <select onchange="handleMatchingSelect(${index}, ${pIdx}, this.value)" class="w-full px-3 py-2.5 rounded-xl border ${curMatches[pIdx] ? 'border-brand-500 bg-brand-50/40 font-semibold text-slate-900' : 'border-slate-300 bg-white text-slate-600'} text-xs sm:text-sm outline-none focus:border-brand-600 cursor-pointer">
+                                        <option value="">— Выберите соответствие —</option>
+                                        ${q.rightPool.map(opt => `<option value="${opt.replace(/"/g, '&quot;')}" ${curMatches[pIdx] === opt ? 'selected' : ''}>${opt}</option>`).join('')}
+                                    </select>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+
+            document.getElementById('prev-btn').disabled = index === 0;
+            document.getElementById('next-btn-text').textContent = (index === questionsData.length - 1) ? "Завершить тест" : "Далее";
+            renderQuestionGrid();
+        }
+
+        function selectOption(optIdx) { userAnswers[currentIndex] = optIdx; renderQuestion(currentIndex); updateProgressUI(); }
+        function handleMatchingSelect(qIdx, pairIdx, val) { userAnswers[qIdx][pairIdx] = val; renderQuestion(qIdx); updateProgressUI(); }
+
+        function clearCurrentAnswer() {
+            const q = questionsData[currentIndex];
+            userAnswers[currentIndex] = q.type === 'matching' ? new Array(q.pairs.length).fill("") : null;
+            renderQuestion(currentIndex);
+            updateProgressUI();
+        }
+
+        function prevQuestion() { if (currentIndex > 0) renderQuestion(currentIndex - 1); }
+        function nextQuestion() {
+            if (currentIndex < questionsData.length - 1) renderQuestion(currentIndex + 1);
+            else openFinishModal();
+        }
+
+        function renderQuestionGrid() {
+            const grid = document.getElementById('question-grid');
+            grid.innerHTML = questionsData.map((q, idx) => {
+                const isCurrent = idx === currentIndex;
+                const status = getQuestionStatus(idx);
+                let btnClass = "h-8 rounded-lg font-mono text-xs font-bold border transition cursor-pointer ";
+                if (isCurrent) btnClass += "bg-brand-600 text-white border-brand-600 shadow-xs scale-105";
+                else if (status === 'complete') btnClass += "bg-emerald-50 text-emerald-800 border-emerald-300 hover:bg-emerald-100";
+                else if (status === 'partial') btnClass += "bg-amber-50 text-amber-800 border-amber-300 hover:bg-amber-100";
+                else btnClass += "bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100";
+                return `<button onclick="renderQuestion(${idx})" class="${btnClass}">${q.id}</button>`;
+            }).join('');
+        }
+
+        function updateProgressUI() {
+            const answeredCount = questionsData.filter((_, idx) => getQuestionStatus(idx) === 'complete').length;
+            const total = questionsData.length;
+            const pct = Math.round((answeredCount / total) * 100);
+            document.getElementById('header-progress-text').textContent = `Готово: ${answeredCount} из ${total}`;
+            document.getElementById('sidebar-answered-count').textContent = `${answeredCount} / ${total}`;
+            document.getElementById('top-progress-bar').style.width = `${pct}%`;
+        }
+
+        function openFinishModal() {
+            const answeredCount = questionsData.filter((_, idx) => getQuestionStatus(idx) === 'complete').length;
+            const unanswered = questionsData.length - answeredCount;
+            const summaryText = document.getElementById('modal-summary-text');
+            summaryText.innerHTML = unanswered > 0
+                ? `Вы полностью выполнили <strong>${answeredCount} из ${questionsData.length}</strong> заданий. Не завершено: <strong class="text-amber-600">${unanswered}</strong>. Вы уверены, что хотите завершить работу?`
+                : `Вы выполнили <strong>все ${questionsData.length} заданий</strong>! Готовы отправить работу на проверку?`;
+            document.getElementById('finish-modal').classList.remove('hidden');
+        }
+
+        function closeFinishModal() { document.getElementById('finish-modal').classList.add('hidden'); }
+
+        let lastReportSummaryText = "";
+
+        function submitQuiz(reason = 'manual') {
+            isQuizActive = false;
+            submissionReason = reason;
+            clearInterval(timerInterval);
+            closeFinishModal();
+            closeDictionaryModal();
+            document.getElementById('anticheat-modal').classList.add('hidden');
+            exitFullscreenSafe();
+
+            const elapsedSeconds = TOTAL_TIME_SECONDS - Math.max(0, timeRemaining);
+            const mins = Math.floor(elapsedSeconds / 60);
+            const secs = elapsedSeconds % 60;
+            const timeFormatted = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+
+            const MAX_TOTAL_POINTS = 20;
+            let totalScore = 0;
+            const objectivesStats = {
+                "8.2.2.1": { title: "Математические функции (4 × 1 б.)", descriptor: "Использует функции СУММ, ABS, КОРЕНЬ, СТЕПЕНЬ, СУММЕСЛИ в электронных таблицах", earnedPts: 0, maxPts: 0, correctCount: 0, totalCount: 0 },
+                "8.2.2.2": { title: "Логические функции (4 × 1 б.)", descriptor: "Использует функции обработки логических операций ЕСЛИ(), И(), ИЛИ(), НЕ() в электронных таблицах", earnedPts: 0, maxPts: 0, correctCount: 0, totalCount: 0 },
+                "8.2.2.3": { title: "Статистические функции (4 × 1 б.)", descriptor: "Использует статистические функции СРЗНАЧ(), МАКС(), МИН() в электронных таблицах", earnedPts: 0, maxPts: 0, correctCount: 0, totalCount: 0 },
+                "8.3.3.1": { title: "ИИ и признаки данных (4 × 1 б.)", descriptor: "Объясняет, что модель ИИ использует признаки данных для построения предсказаний или классификации", earnedPts: 0, maxPts: 0, correctCount: 0, totalCount: 0 },
+                "8.3.2.1": { title: "Моделирование процессов (4 × 1 б.)", descriptor: "Применяет электронные таблицы для моделирования и анализа процессов, объясняет зависимость результата от качества и полноты данных", earnedPts: 0, maxPts: 0, correctCount: 0, totalCount: 0 }
+            };
+
+            questionsData.forEach((q, idx) => {
+                objectivesStats[q.objective].totalCount++;
+                objectivesStats[q.objective].maxPts += q.points;
+                const isCorrect = evaluateQuestionCorrectness(q, userAnswers[idx]);
+                if (isCorrect) {
+                    totalScore += q.points;
+                    objectivesStats[q.objective].earnedPts += q.points;
+                    objectivesStats[q.objective].correctCount++;
+                }
+            });
+
+            const percentage = Math.round((totalScore / MAX_TOTAL_POINTS) * 100);
+            const now = new Date();
+            const dateFormatted = now.toLocaleDateString('ru-RU') + ' ' + now.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+            const attemptId = `${Date.now()}_${variantCode}_${Math.random().toString(36).slice(2, 7)}`;
+
+            const resultRecordForSave = {
+                attemptId, teacherEmail: TEACHER_EMAIL, studentName, studentClass, variantCode,
+                score: totalScore, maxScore: MAX_TOTAL_POINTS, percentage, timeSpent: timeFormatted, violations: violationCount,
+                obj1: objectivesStats["8.2.2.1"].earnedPts,
+                obj2: objectivesStats["8.2.2.2"].earnedPts,
+                obj3: objectivesStats["8.2.2.3"].earnedPts,
+                obj4: objectivesStats["8.3.3.1"].earnedPts,
+                obj5: objectivesStats["8.3.2.1"].earnedPts,
+                dateFormatted, timestampMs: Date.now()
+            };
+            if (typeof window.saveResultRecord === 'function') window.saveResultRecord(resultRecordForSave);
+
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('header-quiz-controls').classList.add('hidden');
+            document.getElementById('top-progress-container').classList.add('hidden');
+            document.getElementById('results-screen').classList.remove('hidden');
+
+            document.getElementById('res-student-name').textContent = `${studentName} • ${studentClass}`;
+            document.getElementById('res-variant-badge').textContent = variantCode;
+
+            let metaText = `Затраченное время: ${timeFormatted}`;
+            if (reason === 'timeout') metaText = `Время вышло (35:00) • Завершено автоматически`;
+            if (reason === 'anticheat') metaText = `ДОСРОЧНАЯ БЛОКИРОВКА (3 нарушения вкладок) • Время: ${timeFormatted}`;
+            document.getElementById('res-meta').textContent = metaText;
+            document.getElementById('res-score').textContent = formatPts(totalScore);
+
+            const pctBadge = document.getElementById('res-percent-badge');
+            pctBadge.textContent = `${percentage}%`;
+            pctBadge.className = "w-16 h-16 rounded-2xl text-white flex items-center justify-center font-extrabold text-xl shadow-lg " +
+                (percentage >= 85 ? "bg-emerald-500" : (percentage >= 60 ? "bg-amber-500" : "bg-rose-500"));
+
+            const proctorBanner = document.getElementById('res-proctor-banner');
+            const proctorIcon = document.getElementById('res-proctor-icon');
+            const proctorStatus = document.getElementById('res-proctor-status');
+            const proctorTimestamps = document.getElementById('res-proctor-timestamps');
+
+            if (violationCount === 0) {
+                proctorBanner.className = "px-6 py-3.5 bg-emerald-50 border-b border-emerald-200 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm";
+                proctorIcon.textContent = "🛡️";
+                proctorStatus.className = "font-semibold text-emerald-900";
+                proctorStatus.textContent = "Нарушений режима тестирования не зафиксировано (0/3). Результат сохранён в журнал.";
+                proctorTimestamps.textContent = "Статус: Чисто";
+            } else {
+                proctorBanner.className = "px-6 py-3.5 bg-rose-50 border-b border-rose-200 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm";
+                proctorIcon.textContent = "⚠️";
+                proctorStatus.className = "font-bold text-rose-900";
+                proctorStatus.textContent = `Зафиксировано нарушений (выход из вкладки/экрана): ${violationCount} из 3`;
+                proctorTimestamps.textContent = violationLogs.join(" | ");
+            }
+
+            lastReportSummaryText = [
+                `СОР№2 Информатика 8 класс РК (2 четверть, Раздел 2)`,
+                `Учитель: ${TEACHER_EMAIL}`,
+                `Ученик: ${studentName} (${studentClass})`,
+                `Вариант: ${variantCode}`,
+                `Результат: ${formatPts(totalScore)} / 20 баллов (${percentage}%)`,
+                `Время: ${timeFormatted}`,
+                `Нарушения (выход со страницы): ${violationCount}/3 ${violationLogs.length ? '[' + violationLogs.join('; ') + ']' : ''}`,
+                `Баллы по целям ГОСО РК:`,
+                `• 8.2.2.1 (Математические функции): ${formatPts(objectivesStats["8.2.2.1"].earnedPts)} / 4 б.`,
+                `• 8.2.2.2 (Логические функции): ${formatPts(objectivesStats["8.2.2.2"].earnedPts)} / 4 б.`,
+                `• 8.2.2.3 (Статистические функции): ${formatPts(objectivesStats["8.2.2.3"].earnedPts)} / 4 б.`,
+                `• 8.3.3.1 (ИИ и признаки данных): ${formatPts(objectivesStats["8.3.3.1"].earnedPts)} / 4 б.`,
+                `• 8.3.2.1 (Моделирование процессов): ${formatPts(objectivesStats["8.3.2.1"].earnedPts)} / 4 б.`
+            ].join("\n");
+
+            const breakdownContainer = document.getElementById('objectives-breakdown');
+            breakdownContainer.innerHTML = Object.entries(objectivesStats).map(([code, stat]) => {
+                const objPct = Math.round((stat.earnedPts / stat.maxPts) * 100);
+                const barColor = objPct >= 80 ? 'bg-emerald-500' : (objPct >= 50 ? 'bg-amber-500' : 'bg-rose-500');
+                return `
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="font-mono font-bold text-xs px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-700">${code}</span>
+                            <span class="text-sm font-bold text-slate-900">${formatPts(stat.earnedPts)} / ${formatPts(stat.maxPts)} б. (${objPct}%)</span>
+                        </div>
+                        <div class="text-xs font-bold text-slate-800">${stat.title}</div>
+                        <div class="text-[11px] text-slate-500 leading-snug">Дескриптор: ${stat.descriptor}</div>
+                        <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                            <div class="h-full ${barColor} rounded-full transition-all duration-500" style="width: ${objPct}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const totalWrongQuestions = Object.values(objectivesStats).reduce((acc, s) => acc + (s.totalCount - s.correctCount), 0);
+            document.getElementById('wrong-count').textContent = totalWrongQuestions;
+            renderReviewList('all');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function copyTeacherReport() {
+            const tempTextarea = document.createElement('textarea');
+            tempTextarea.value = lastReportSummaryText;
+            document.body.appendChild(tempTextarea);
+            tempTextarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempTextarea);
+            const label = document.getElementById('copy-report-text');
+            const original = label.textContent;
+            label.textContent = "Скопировано!";
+            setTimeout(() => { label.textContent = original; }, 2500);
+        }
+
+        function filterReview(mode) {
+            const btnAll = document.getElementById('filter-all');
+            const btnWrong = document.getElementById('filter-wrong');
+            if (mode === 'all') {
+                btnAll.className = "px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-900 text-white cursor-pointer";
+                btnWrong.className = "px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer";
+            } else {
+                btnWrong.className = "px-3.5 py-2 rounded-lg text-xs font-semibold bg-rose-600 text-white cursor-pointer";
+                btnAll.className = "px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer";
+            }
+            renderReviewList(mode);
+        }
+
+        function renderReviewList(mode) {
+            const container = document.getElementById('review-list');
+            const letters = ['A', 'B', 'C', 'D'];
+            const filtered = questionsData
+                .map((q, idx) => ({ q, idx, userAns: userAnswers[idx], isCorrect: evaluateQuestionCorrectness(q, userAnswers[idx]) }))
+                .filter(item => mode === 'all' || !item.isCorrect);
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white rounded-2xl p-8 text-center border border-slate-200">
+                        <div class="text-3xl mb-2">🎉</div>
+                        <h4 class="font-bold text-slate-900">Ошибок нет!</h4>
+                        <p class="text-sm text-slate-500 mt-1">Все 20 заданий выполнены абсолютно верно (20 / 20 баллов).</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(({ q, userAns, isCorrect }) => {
+                const borderClass = isCorrect ? "border-emerald-200" : "border-rose-200";
+                const statusBadge = isCorrect
+                    ? `<span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-bold">✓ Верно (${formatPts(q.points)} б.)</span>`
+                    : `<span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs font-bold">✕ Ошибка (0 / ${formatPts(q.points)} б.)</span>`;
+
+                let comparisonBlock = '';
+                if (q.type === 'mcq') {
+                    const userAnsText = userAns !== null ? `${letters[userAns]}) ${q.options[userAns]}` : "Нет ответа";
+                    const correctAnsText = `${letters[q.correct]}) ${q.options[q.correct]}`;
+                    comparisonBlock = `
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-sm">
+                            <div class="p-3 rounded-xl ${isCorrect ? 'bg-emerald-50 border border-emerald-200' : 'bg-rose-50 border border-rose-200'}">
+                                <div class="text-xs font-semibold ${isCorrect ? 'text-emerald-700' : 'text-rose-700'} mb-0.5">Ваш ответ:</div>
+                                <div class="font-medium text-slate-900">${userAnsText}</div>
+                            </div>
+                            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                                <div class="text-xs font-semibold text-slate-500 mb-0.5">Правильный ответ:</div>
+                                <div class="font-bold text-emerald-700">${correctAnsText}</div>
+                            </div>
+                        </div>
+                    `;
+                } else if (q.type === 'matching') {
+                    comparisonBlock = `
+                        <div class="space-y-2 pt-2 text-xs sm:text-sm">
+                            ${q.pairs.map((p, i) => {
+                                const uChoice = userAns[i] || "Не выбрано";
+                                const rowOk = uChoice === p.right;
+                                return `
+                                    <div class="p-2.5 rounded-xl border ${rowOk ? 'bg-emerald-50/70 border-emerald-200' : 'bg-rose-50/70 border-rose-200'} flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                                        <span class="font-mono font-bold text-slate-900">${p.left}</span>
+                                        <div class="text-right">
+                                            <span class="${rowOk ? 'text-emerald-800 font-semibold' : 'text-rose-800 line-through'}">${uChoice}</span>
+                                            ${!rowOk ? `<span class="block text-emerald-700 font-bold">→ ${p.right}</span>` : ''}
+                                        </div>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    `;
+                }
+
+                return `
+                    <div class="bg-white rounded-2xl shadow-xs border ${borderClass} p-5 sm:p-6 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <span class="font-bold text-slate-900 text-sm">Задание №${q.id}</span>
+                                <span class="font-mono text-xs px-2 py-0.5 rounded bg-slate-100 text-slate-600">${q.objective}</span>
+                            </div>
+                            ${statusBadge}
+                        </div>
+                        <div class="text-sm text-slate-800">${q.text}</div>
+                        ${q.formula ? `<div class="math-expr text-sm">${q.formula}</div>` : ''}
+                        ${q.table ? q.table : ''}
+                        ${comparisonBlock}
+                        <div class="p-3.5 rounded-xl bg-blue-50/60 border border-blue-100 text-xs sm:text-sm text-slate-700">
+                            <strong class="text-blue-900">Пояснение:</strong> ${q.explanation}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function restartQuiz() {
+            isQuizActive = false;
+            timeRemaining = TOTAL_TIME_SECONDS;
+            currentIndex = 0;
+            violationCount = 0;
+            violationLogs = [];
+
+            const badgeEl = document.getElementById('timer-badge');
+            badgeEl.className = "flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 border border-slate-200 font-mono font-bold text-slate-800 text-sm sm:text-base";
+
+            document.getElementById('header-variant-badge').classList.add('hidden');
+            document.getElementById('results-screen').classList.add('hidden');
+            document.getElementById('start-screen').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
