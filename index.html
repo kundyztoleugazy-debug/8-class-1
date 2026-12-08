@@ -2,6 +2,7 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
+    <meta name="sor-release" content="receipt-v2">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>СОР по информатике (8 класс РК) — Решение задач в электронных таблицах</title>
     <script src="https://cdn.tailwindcss.com"></script>
@@ -78,9 +79,9 @@
                     <span class="hidden sm:inline">Справочник</span>
                 </button>
 
-                <div id="anticheat-pill" class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold" title="Мониторинг вкладок активен">
+                <div id="anticheat-pill" class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold" title="Выходы из вкладки отмечаются без автоматической сдачи">
                     <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                    <span>Защита: <span id="violation-counter-header">0</span>/3</span>
+                    <span>Защита: <span id="violation-counter-header">0</span></span>
                 </div>
 
                 <div class="hidden lg:flex flex-col items-end">
@@ -162,22 +163,6 @@
                             </button>
                         </div>
 
-                        <div class="flex items-center justify-between gap-3 p-4 rounded-2xl bg-emerald-50/80 border border-emerald-200">
-                            <div class="flex items-start gap-2.5">
-                                <div class="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 mt-0.5">
-                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
-                                    </svg>
-                                </div>
-                                <div>
-                                    <h4 class="font-bold text-emerald-950 text-xs sm:text-sm">Журнал результатов</h4>
-                                    <p class="text-[11px] text-emerald-800 mt-0.5">Локальная копия оценок (<span id="saved-count-badge">0</span>).</p>
-                                </div>
-                            </div>
-                            <button type="button" onclick="openJournalModal()" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shrink-0 transition cursor-pointer">
-                                Журнал
-                            </button>
-                        </div>
                     </div>
 
                     <div class="p-4 sm:p-5 rounded-2xl bg-amber-50/90 border border-amber-200 space-y-2.5">
@@ -185,12 +170,12 @@
                             <svg class="w-5 h-5 text-amber-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
                             </svg>
-                            <span>Правила проведения СОР (Контроль фокуса)</span>
+                            <span>Как пройти работу</span>
                         </div>
                         <ul class="text-xs sm:text-sm text-amber-800 space-y-1.5 pl-7 list-disc">
-                            <li>Тест запускается в <strong>полноэкранном режиме</strong>.</li>
-                            <li><strong>Запрещено</strong> переключать вкладки, сворачивать окно или открывать сторонние приложения.</li>
-                            <li>При <strong>3-м нарушении</strong> работа <strong>автоматически завершается и сдаётся</strong> с отправкой результата в таблицу учителя (<span class="font-mono text-xs">kundyztoleugazy@gmail.com</span>).</li>
+                            <li><strong>СОР:</strong> выберите класс и введите фамилию и имя. После сдачи вы увидите номер попытки и статус отправки.</li>
+                            <li><strong>Тренировка:</strong> без имени и отправки, с разбором ответов после завершения.</li>
+                            <li>Выход из вкладки в режиме СОР отмечается, но не завершает работу автоматически.</li>
                         </ul>
                     </div>
 
@@ -224,11 +209,12 @@
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5">
                             <div class="sm:col-span-2">
                                 <label for="student-name" class="block text-sm font-semibold text-slate-700 mb-1.5">Фамилия и Имя ученика</label>
-                                <input type="text" id="student-name" placeholder="Например: Алихан Сериков" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 outline-none transition text-sm">
+                                <input type="text" id="student-name" maxlength="100" autocomplete="off" placeholder="Например: Алихан Сериков" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 outline-none transition text-sm">
                             </div>
                             <div>
                                 <label for="student-class" class="block text-sm font-semibold text-slate-700 mb-1.5">Класс</label>
                                 <select id="student-class" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 outline-none transition text-sm bg-white">
+                                    <option value="" selected disabled>Выберите класс</option>
                                     <option value="8 «А»">8 «А»</option>
                                     <option value="8 «Б»">8 «Б»</option>
                                     <option value="8 «В»">8 «В»</option>
@@ -240,15 +226,16 @@
                         </div>
 
                         <div id="start-error" class="hidden mb-4 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm">
-                            Пожалуйста, введите фамилию и имя перед началом работы.
+                            Укажите фамилию, имя и класс перед началом СОР.
                         </div>
 
                         <button onclick="startQuiz()" class="w-full py-3.5 px-6 rounded-xl bg-brand-600 hover:bg-brand-700 active:scale-[0.99] text-white font-bold text-base shadow-md shadow-brand-600/20 transition flex items-center justify-center gap-2 cursor-pointer">
-                            <span>Сгенерировать вариант и начать</span>
+                            <span>Начать СОР</span>
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
                             </svg>
                         </button>
+                        <button type="button" onclick="startQuiz('practice')" class="mt-3 w-full rounded-xl border border-brand-300 px-4 py-2.5 text-sm font-semibold text-brand-800">Начать тренировку без отправки</button>
                     </div>
                 </div>
             </div>
@@ -325,88 +312,28 @@
         </section>
 
         <!-- ================= 3. RESULTS SCREEN ================= -->
-        <section id="results-screen" class="hidden max-w-4xl mx-auto space-y-6">
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-                <div class="bg-slate-900 px-6 py-8 sm:px-10 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-                    <div>
-                        <div class="flex flex-wrap items-center gap-2 mb-1">
-                            <span class="text-xs font-bold uppercase tracking-wider text-brand-400">Результаты СОР • 8 класс РК</span>
-                            <span id="res-variant-badge" class="px-2 py-0.5 rounded bg-white/15 font-mono text-xs font-bold text-white">VAR-0000</span>
-                        </div>
-                        <h2 id="res-student-name" class="text-2xl sm:text-3xl font-extrabold">Ученик</h2>
-                        <p id="res-meta" class="text-slate-400 text-sm mt-1">Затраченное время: 14:20</p>
-                    </div>
-
-                    <div class="flex items-center gap-4 bg-white/10 backdrop-blur-sm px-6 py-4 rounded-2xl border border-white/10">
-                        <div class="text-right">
-                            <div class="text-xs text-slate-300 font-medium">Набрано баллов</div>
-                            <div class="text-3xl sm:text-4xl font-extrabold text-white">
-                                <span id="res-score">0</span><span class="text-lg text-slate-400 font-normal"> / 20</span>
-                            </div>
-                        </div>
-                        <div id="res-percent-badge" class="w-16 h-16 rounded-2xl bg-emerald-500 text-white flex items-center justify-center font-extrabold text-xl shadow-lg">
-                            0%
-                        </div>
-                    </div>
-                </div>
-
-                <div id="res-proctor-banner" class="px-6 py-3.5 bg-emerald-50 border-b border-emerald-200 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
-                    <div class="flex items-center gap-2">
-                        <span id="res-proctor-icon" class="text-base">🛡️</span>
-                        <span id="res-proctor-status" class="font-semibold text-emerald-900">Нарушений режима тестирования не зафиксировано (0/3).</span>
-                    </div>
-                    <span id="res-proctor-timestamps" class="font-mono text-xs text-slate-600"></span>
-                </div>
-
-                <div class="p-6 sm:p-8 space-y-5">
-                    <div class="flex flex-wrap items-center justify-between gap-3">
-                        <h3 class="text-sm font-bold uppercase tracking-wider text-slate-500">Анализ по целям обучения ГОСО РК</h3>
-                        <div class="flex flex-wrap items-center gap-2">
-                            <button onclick="openJournalModal()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 transition cursor-pointer shadow-xs">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
-                                </svg>
-                                <span>Журнал учителя</span>
-                            </button>
-                            <button onclick="copyTeacherReport()" class="px-3.5 py-2 rounded-xl bg-brand-50 hover:bg-brand-100 border border-brand-200 text-brand-800 text-xs font-bold flex items-center gap-1.5 transition cursor-pointer">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path>
-                                </svg>
-                                <span id="copy-report-text">Скопировать отчёт</span>
-                            </button>
-                        </div>
-                    </div>
-
-                    <div id="sync-status-banner" class="p-3.5 rounded-xl bg-emerald-50/80 border border-emerald-200 flex flex-wrap items-center justify-between gap-2 text-xs">
-                        <div class="flex items-center gap-2 text-emerald-950">
-                            <span id="sync-dot" class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                            <span>Таблица учителя: <strong class="font-mono select-all">kundyztoleugazy@gmail.com</strong></span>
-                        </div>
-                        <span id="sync-status-text" class="font-semibold text-emerald-700">⏳ Отправка в таблицу учителя...</span>
-                    </div>
-
-                    <div id="objectives-breakdown" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        <section id="assessment-receipt" class="hidden max-w-3xl mx-auto bg-white rounded-2xl border p-6 space-y-4">
+            <h2 class="text-2xl font-bold">Сдача работы</h2>
+            <p>Номер попытки: <strong id="receipt-number" class="break-all"></strong></p>
+            <p id="delivery-status" role="status" class="font-semibold text-slate-800"></p>
+            <div class="flex flex-wrap gap-2">
+                <button id="retry-delivery" onclick="sendAttempt()" class="hidden px-4 py-2 rounded-xl bg-brand-600 text-white font-semibold">Повторить отправку</button>
+                <button id="download-attempt" onclick="downloadAttempt()" class="hidden px-4 py-2 rounded-xl border font-semibold">Скачать копию для учителя</button>
+            </div>
+            <p class="text-sm text-slate-600">На общем устройстве закройте вкладку после подтверждения или передачи копии учителю.</p>
+        </section>
+        <section id="results-screen" class="hidden max-w-4xl mx-auto space-y-5">
+            <div class="rounded-2xl bg-white border p-6 space-y-4">
+                <h2 class="text-2xl font-bold">Разбор тренировки</h2>
+                <p id="res-meta" class="text-sm text-slate-600"></p>
+                <p class="text-2xl font-bold"><span id="res-score"></span> / 20</p>
+                <div id="objectives-breakdown" class="grid gap-3 sm:grid-cols-2"></div>
+                <div class="flex flex-wrap gap-2">
+                    <button id="filter-all" onclick="filterReview('all')" class="rounded-lg px-4 py-2 bg-slate-900 text-white">Все вопросы</button>
+                    <button id="filter-wrong" onclick="filterReview('wrong')" class="rounded-lg px-4 py-2 border">Только ошибки (<span id="wrong-count"></span>)</button>
+                    <button onclick="restartQuiz()" class="rounded-lg px-4 py-2 border">К началу</button>
                 </div>
             </div>
-
-            <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
-                <div class="flex items-center gap-2">
-                    <button id="filter-all" onclick="filterReview('all')" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-900 text-white cursor-pointer">
-                        Все вопросы (20)
-                    </button>
-                    <button id="filter-wrong" onclick="filterReview('wrong')" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
-                        Только ошибки (<span id="wrong-count">0</span>)
-                    </button>
-                </div>
-
-                <button onclick="restartQuiz()" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-semibold transition flex items-center gap-2 cursor-pointer">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
-                    </svg>
-                    <span>Новый случайный вариант</span>
-                </button>
-            </div>
-
             <div id="review-list" class="space-y-4"></div>
         </section>
 
@@ -417,7 +344,7 @@
         <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 space-y-4">
             <div class="flex items-center gap-3">
                 <div class="w-10 h-10 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center font-bold text-lg shrink-0">!</div>
-                <h3 class="text-lg font-bold text-slate-900">Завершить выполнение СОР?</h3>
+                <h3 class="text-lg font-bold text-slate-900">Завершить работу?</h3>
             </div>
             <p id="modal-summary-text" class="text-sm text-slate-600 leading-relaxed">
                 Вы ответили на X из 20 вопросов.
@@ -514,186 +441,86 @@
         </div>
     </div>
 
-    <!-- Teacher Journal Modal -->
-    <div id="journal-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-6xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
-            <div class="px-6 py-4 bg-emerald-700 text-white flex flex-wrap items-center justify-between gap-3">
-                <div>
-                    <div class="flex items-center gap-2">
-                        <span class="text-xl">📊</span>
-                        <h3 class="font-bold text-base sm:text-lg">Журнал результатов (локальная копия на устройстве)</h3>
-                    </div>
-                    <p id="journal-storage-status" class="text-xs text-emerald-100 mt-0.5">Синхронизация с Google Таблицей активна • Учитель: kundyztoleugazy@gmail.com</p>
-                </div>
-                <div class="flex flex-wrap items-center gap-2">
-                    <button onclick="exportJournalCSV()" class="px-3.5 py-2 rounded-xl bg-white text-emerald-800 hover:bg-emerald-50 text-xs font-bold flex items-center gap-1.5 transition cursor-pointer shadow-xs">
-                        <span>⬇ Скачать CSV (Excel)</span>
-                    </button>
-                    <button onclick="closeJournalModal()" class="w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 flex items-center justify-center text-white font-bold cursor-pointer">✕</button>
-                </div>
-            </div>
-
-            <div class="px-6 py-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
-                <div class="flex flex-wrap items-center gap-2 flex-grow sm:flex-grow-0">
-                    <input type="text" id="journal-search" oninput="renderJournalTable()" placeholder="Поиск по ФИО ученика..." class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm outline-none focus:border-emerald-600 w-full sm:w-64">
-                    <select id="journal-class-filter" onchange="renderJournalTable()" class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm outline-none focus:border-emerald-600">
-                        <option value="ALL">Все классы</option>
-                        <option value="8 «А»">8 «А»</option>
-                        <option value="8 «Б»">8 «Б»</option>
-                        <option value="8 «В»">8 «В»</option>
-                        <option value="8 «Г»">8 «Г»</option>
-                        <option value="8 «Д»">8 «Д»</option>
-                        <option value="8 класс">8 класс</option>
-                    </select>
-                </div>
-                <span id="journal-total-summary" class="text-xs font-semibold text-slate-600">Показано записей: 0</span>
-            </div>
-
-            <div id="journal-table-wrapper" class="p-4 sm:p-6 overflow-auto flex-grow"></div>
-
-            <div class="px-6 py-3 bg-slate-50 border-t border-slate-200 flex flex-wrap justify-between items-center gap-2 text-xs text-slate-500">
-                <span>Почта учителя: <strong class="font-mono text-slate-700">kundyztoleugazy@gmail.com</strong> • Результаты автоматически отправляются в Google Таблицу.</span>
-                <button onclick="closeJournalModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-semibold cursor-pointer">Закрыть</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Anti-Cheat Warning Modal -->
-    <div id="anticheat-modal" class="hidden fixed inset-0 z-50 bg-rose-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border-2 border-rose-500 space-y-4">
-            <div class="flex items-center gap-3">
-                <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center font-extrabold text-2xl shrink-0">⚠️</div>
-                <div>
-                    <span id="ac-violation-badge" class="px-2 py-0.5 rounded bg-rose-600 text-white font-mono text-xs font-bold">НАРУШЕНИЕ №1 ИЗ 3</span>
-                    <h3 class="text-lg font-extrabold text-slate-900 mt-1">Зафиксирован выход со страницы!</h3>
-                </div>
-            </div>
-            <p id="ac-violation-desc" class="text-sm text-slate-700 leading-relaxed">
-                Переключение вкладок и сворачивание окна запрещены во время выполнения СОР.
-            </p>
-            <div class="pt-2">
-                <button onclick="acknowledgeViolation()" class="w-full py-3 px-5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold shadow-md cursor-pointer">
-                    Вернуться в полноэкранный режим
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Results storage module: Google Sheets Apps Script + localStorage fallback -->
     <script>
-        const TEACHER_LABEL = "kundyztoleugazy@gmail.com";
-        const LOCAL_STORAGE_KEY = "sor8_r2_results_v1";
-        const GOOGLE_SHEETS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbyU5GipOlmnha8A6g4Otz2N66gin7SXqrhKd6phRvLXPXHMzj6QhwSFgqAzN0eSxcstHg/exec";
+        const LEGACY_SHEETS_URL = "https://script.google.com/macros/s/AKfycbyU5GipOlmnha8A6g4Otz2N66gin7SXqrhKd6phRvLXPXHMzj6QhwSFgqAzN0eSxcstHg/exec";
+        let pendingRecord = null;
+        let sending = false;
+        let legacyAttempted = false;
+        let receiptAccepted = false;
+        const PENDING_KEY = "sor8_pending_in_this_tab_v2";
+        let quizMode = "assessment";
+        let deadline = 0;
+        let modelNote = "";
 
-        window.savedResultsList = [];
+        function syncMessage(text, state = "pending") {
+            const el = document.getElementById('delivery-status');
+            el.textContent = text;
+            el.dataset.state = state;
+        }
 
-        function loadLocalResults() {
+        function showReceipt(record) {
+            document.getElementById('assessment-receipt').classList.remove('hidden');
+            document.getElementById('receipt-number').textContent = record.attemptId;
+            document.getElementById('retry-delivery').classList.toggle('hidden', !window.google?.script?.run);
+            document.getElementById('download-attempt').classList.remove('hidden');
+        }
+
+        async function sendAttempt() {
+            if (!pendingRecord || sending || receiptAccepted) return;
+            const record = pendingRecord;
+            const canConfirm = Boolean(window.google?.script?.run);
+            if (!canConfirm && legacyAttempted) return;
+            sending = true;
+            const retry = document.getElementById('retry-delivery');
+            retry.disabled = true;
+            syncMessage("Отправляем работу. Не закрывайте вкладку.");
             try {
-                const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
-                if (raw) {
-                    const parsed = JSON.parse(raw);
-                    if (Array.isArray(parsed)) window.savedResultsList = parsed;
+                if (!canConfirm) {
+                    legacyAttempted = true;
+                    const {responses, modelNote: ignoredNote, ...legacyFields} = record;
+                    await fetch(LEGACY_SHEETS_URL, {
+                        method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=UTF-8"},
+                        body:JSON.stringify(legacyFields), signal:AbortSignal.timeout(15000)
+                    });
+                    syncMessage("Запись не подтверждена. Скачайте копию и попросите учителя проверить журнал.", "unconfirmed");
+                    return;
                 }
-            } catch (e) {
-                console.warn("Не удалось прочитать локальный журнал:", e);
-            }
-        }
-
-        function saveLocalResults() {
-            try {
-                localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(window.savedResultsList));
-            } catch (e) {
-                console.warn("Не удалось сохранить локальный журнал:", e);
-            }
-        }
-
-        function mergeAndSortResults(items) {
-            const byId = new Map();
-            for (const rec of window.savedResultsList) {
-                if (rec.attemptId) byId.set(rec.attemptId, rec);
-            }
-            for (const item of items) {
-                const key = item.attemptId || item.id;
-                if (key) byId.set(key, item);
-            }
-            const merged = Array.from(byId.values());
-            merged.sort((a, b) => (b.timestampMs || 0) - (a.timestampMs || 0));
-            window.savedResultsList = merged;
-            saveLocalResults();
-            updateSavedCountUI();
-            const modal = document.getElementById('journal-modal');
-            if (modal && !modal.classList.contains('hidden') && typeof window.renderJournalTable === 'function') {
-                window.renderJournalTable();
-            }
-        }
-
-        function updateSavedCountUI() {
-            const badge = document.getElementById('saved-count-badge');
-            if (badge) badge.textContent = window.savedResultsList.length;
-        }
-
-        function initResultsStorage() {
-            loadLocalResults();
-            updateSavedCountUI();
-        }
-
-        initResultsStorage();
-
-        window.saveResultRecord = async function (record) {
-            const attemptId = record.attemptId || `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
-            const fullRecord = { ...record, attemptId, teacherEmail: TEACHER_LABEL };
-
-            mergeAndSortResults([fullRecord]);
-
-            const syncText = document.getElementById('sync-status-text');
-            const syncDot = document.getElementById('sync-dot');
-
-            if (syncText) {
-                syncText.textContent = "⏳ Отправка результата в таблицу учителя...";
-                syncText.className = "font-semibold text-amber-700";
-            }
-
-            try {
-                await fetch(GOOGLE_SHEETS_WEBAPP_URL, {
-                    method: "POST",
-                    mode: "no-cors",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify({
-                        studentName: fullRecord.studentName,
-                        studentClass: fullRecord.studentClass,
-                        variant: fullRecord.variantCode,
-                        score: `${fullRecord.score} / ${fullRecord.maxScore}`,
-                        percent: `${fullRecord.percentage}%`,
-                        violations: `${fullRecord.violations}/3`,
-                        timeSpent: fullRecord.timeSpent,
-                        dateFormatted: fullRecord.dateFormatted
-                    })
+                const reply = await new Promise((resolve, reject) => {
+                    const watchdog = setTimeout(() => reject(Error("Ожидание ответа истекло")), 20000);
+                    window.google.script.run
+                        .withSuccessHandler(result => { clearTimeout(watchdog); resolve(result); })
+                        .withFailureHandler(err => { clearTimeout(watchdog); reject(err); })
+                        .saveAttempt(record);
                 });
-
-                if (syncText) {
-                    syncText.textContent = "✓ Отправлено в таблицу учителя";
-                    syncText.className = "font-semibold text-emerald-700";
-                }
-                if (syncDot) {
-                    syncDot.classList.remove('animate-pulse');
-                }
-            } catch (err) {
-                console.warn("Ошибка отправки в Google Таблицу:", err);
-                if (syncText) {
-                    syncText.textContent = "⚠️ Сохранено локально (проверьте интернет или скопируйте отчёт)";
-                    syncText.className = "font-semibold text-rose-700";
-                }
-                if (syncDot) {
-                    syncDot.className = "w-2 h-2 rounded-full bg-rose-500";
-                }
+                if (reply?.ok !== true || reply.attemptId !== record.attemptId) throw Error("Нет подтверждения этой попытки");
+                receiptAccepted = true;
+                pendingRecord = null;
+                try { sessionStorage.removeItem(PENDING_KEY); } catch {}
+                retry.classList.add('hidden');
+                document.getElementById('download-attempt').classList.add('hidden');
+                syncMessage("Работа принята. Результат записан в журнал.", "confirmed");
+            } catch {
+                syncMessage(canConfirm
+                    ? "Нет подтверждения. Повторите отправку или скачайте копию для учителя."
+                    : "Нет подтверждения. Скачайте копию для учителя.", "unconfirmed");
+            } finally {
+                sending = false;
+                retry.disabled = false;
             }
-        };
-    </script>
+        }
 
-    <script>
-        const TEACHER_EMAIL = "kundyztoleugazy@gmail.com";
+        function downloadAttempt() {
+            if (!pendingRecord || receiptAccepted) return;
+            const r = pendingRecord;
+            const lines = ["Резервная копия СОР. Передайте учителю.", "Попытка: " + r.attemptId,
+                "Ученик: " + r.studentName, "Класс: " + r.studentClass, "Вариант: " + r.variant,
+                "Время: " + r.timeSpent, "", "Ответы:", ...r.responses,
+                ...(r.modelNote ? ["Объяснение: " + r.modelNote] : [])];
+            const url = URL.createObjectURL(new Blob([lines.join("\n")], {type:"text/plain;charset=UTF-8"}));
+            const a = document.createElement("a");
+            a.href = url; a.download = "SOR-" + r.attemptId + ".txt";
+            a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
 
         function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
         function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
@@ -708,6 +535,13 @@
 
         function buildMCQ({ objective, points = 1, difficulty, text, formula = null, table = null, correctOption, distractors, explanation }) {
             const uniqueDistractors = [...new Set(distractors)].filter(d => d !== correctOption).slice(0, 3);
+            if (/^[+-]?\d+(?:\.\d+)?$/.test(correctOption)) {
+                const n = Number(correctOption);
+                for (const candidate of [n + 1, n - 1, n + 2]) {
+                    if (uniqueDistractors.length >= 3) break;
+                    if (!uniqueDistractors.includes(String(candidate))) uniqueDistractors.push(String(candidate));
+                }
+            }
             const allOptions = shuffle([correctOption, ...uniqueDistractors]);
             const correctIndex = allOptions.indexOf(correctOption);
             return { type: 'mcq', points, objective, difficulty, text, formula, table, options: allOptions, correct: correctIndex, explanation };
@@ -1009,21 +843,17 @@
             })();
 
             (() => {
-                generated.push(buildMCQ({
-                    objective: "8.3.2.1",
-                    difficulty: "Базовый",
-                    text: "Учитель хочет построить в электронной таблице модель зависимости среднего балла класса от количества часов, потраченных учениками на домашнюю подготовку. Какие данные обязательно нужны для такой модели?",
-                    correctOption: "Данные о часах подготовки и соответствующих оценках каждого ученика",
-                    distractors: ["Только список имён учеников класса", "Только дата проведения урока", "Только номер учебного кабинета"],
-                    explanation: "Модель зависимости строится на основе пар связанных данных — часов подготовки и полученных оценок."
-                }));
+                const oldCount = 20, newCount = pick([24, 25, 30, 32]), cost = newCount * randInt(1200, 2000);
+                generated.push({type:"formula", points:1, objective:"8.3.2.1", difficulty:"Средний",
+                    text:`Класс моделирует стоимость экскурсии. В ячейке <strong>A2</strong> общая цена ${cost} ₸, в <strong>B2</strong> число участников изменилось с ${oldCount} до ${newCount}. Запишите для <strong>C2</strong> формулу стоимости на одного человека: разделите общую цену на число участников. Используйте адреса ячеек, не числа. Можно кратко объяснить, как изменится стоимость на человека. Объяснение не влияет на автоматический балл.`,
+                    explanation:`Формула =A2/B2 пересчитывает стоимость на человека: при ${newCount} участниках она равна ${cost/newCount} ₸. Если общая цена не меняется, при росте числа участников стоимость на человека уменьшается.`});
             })();
 
             return shuffle(generated).map((q, index) => ({ ...q, id: index + 1 }));
         }
 
         const TOTAL_TIME_SECONDS = 35 * 60;
-        const MAX_VIOLATIONS = 3;
+
 
         let questionsData = [];
         let currentIndex = 0;
@@ -1036,9 +866,7 @@
         let isQuizActive = false;
 
         let violationCount = 0;
-        let violationLogs = [];
-        let lastViolationTime = 0;
-        let submissionReason = "manual";
+
 
         function enterFullscreenSafe() {
             const elem = document.documentElement;
@@ -1053,164 +881,19 @@
             }
         }
 
-        function triggerViolation(reasonText) {
-            if (!isQuizActive) return;
-            const now = Date.now();
-            if (now - lastViolationTime < 1500) return;
-            lastViolationTime = now;
-
-            violationCount++;
-            const timeStr = new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-            violationLogs.push(`${timeStr} (${reasonText})`);
-
-            document.getElementById('violation-counter-header').textContent = violationCount;
-            const pill = document.getElementById('anticheat-pill');
-            pill.className = "hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-50 border border-rose-300 text-rose-800 text-xs font-bold";
-
-            if (violationCount >= MAX_VIOLATIONS) {
-                document.getElementById('anticheat-modal').classList.add('hidden');
-                submitQuiz('anticheat');
-                return;
-            }
-
-            document.getElementById('ac-violation-badge').textContent = `НАРУШЕНИЕ №${violationCount} ИЗ ${MAX_VIOLATIONS}`;
-            document.getElementById('ac-violation-desc').innerHTML = `
-                Причина: <strong>${reasonText}</strong>.<br>
-                Осталось предупреждений: <strong>${MAX_VIOLATIONS - violationCount}</strong>. При достижении ${MAX_VIOLATIONS} нарушений работа будет автоматически заблокирована и сохранена в журнал учителя.
-            `;
-            document.getElementById('anticheat-modal').classList.remove('hidden');
-        }
-
-        function acknowledgeViolation() {
-            document.getElementById('anticheat-modal').classList.add('hidden');
-            enterFullscreenSafe();
-        }
-
         document.addEventListener('visibilitychange', () => {
-            if (document.hidden && isQuizActive) triggerViolation("Переключение вкладки или сворачивание браузера");
+            if (!isQuizActive || quizMode !== 'assessment' || !document.hidden) return;
+            violationCount++;
+            document.getElementById('violation-counter-header').textContent = violationCount;
         });
-        window.addEventListener('blur', () => { if (isQuizActive) triggerViolation("Потеря фокуса окна теста"); });
-        document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && isQuizActive) triggerViolation("Выход из полноэкранного режима"); });
-        document.addEventListener('contextmenu', (e) => { if (isQuizActive) e.preventDefault(); });
-        document.addEventListener('keydown', (e) => {
-            if (!isQuizActive) return;
-            const tag = e.target.tagName.toLowerCase();
-            const isEditable = tag === 'input' || tag === 'textarea';
-            if (
-                e.key === 'F12' ||
-                (e.ctrlKey && e.shiftKey && ['I', 'J', 'C'].includes(e.key.toUpperCase())) ||
-                (e.ctrlKey && ['U', 'S', 'P'].includes(e.key.toUpperCase())) ||
-                (!isEditable && e.ctrlKey && ['C', 'X', 'A'].includes(e.key.toUpperCase()))
-            ) e.preventDefault();
-        });
-
-        function openDictionaryModal() { document.getElementById('dictionary-modal').classList.remove('hidden'); }
+        function openDictionaryModal() { if (!isQuizActive || quizMode === "practice") document.getElementById('dictionary-modal').classList.remove('hidden'); }
         function closeDictionaryModal() { document.getElementById('dictionary-modal').classList.add('hidden'); }
-        function openJournalModal() { renderJournalTable(); document.getElementById('journal-modal').classList.remove('hidden'); }
-        function closeJournalModal() { document.getElementById('journal-modal').classList.add('hidden'); }
-
-        window.renderJournalTable = function () {
-            const wrapper = document.getElementById('journal-table-wrapper');
-            const searchQuery = (document.getElementById('journal-search').value || '').trim().toLowerCase();
-            const classFilter = document.getElementById('journal-class-filter').value;
-
-            const records = (window.savedResultsList || []).filter(rec => {
-                const matchName = !searchQuery || (rec.studentName || '').toLowerCase().includes(searchQuery);
-                const matchClass = classFilter === 'ALL' || rec.studentClass === classFilter;
-                return matchName && matchClass;
-            });
-
-            document.getElementById('journal-total-summary').textContent = `Показано записей: ${records.length} из ${(window.savedResultsList || []).length}`;
-
-            if (records.length === 0) {
-                wrapper.innerHTML = `
-                    <div class="text-center py-12 px-4 bg-slate-50 rounded-2xl border border-dashed border-slate-300">
-                        <div class="text-3xl mb-2">📋</div>
-                        <h4 class="font-bold text-slate-800 text-sm">Записей пока нет</h4>
-                        <p class="text-xs text-slate-500 mt-1">После завершения работы учеником его баллы и аналитика по целям обучения автоматически появятся в этом журнале.</p>
-                    </div>
-                `;
-                return;
-            }
-
-            wrapper.innerHTML = `
-                <table class="w-full text-left border-collapse border border-slate-200 text-xs sm:text-sm">
-                    <thead class="bg-slate-100 text-slate-700 font-bold">
-                        <tr>
-                            <th class="border border-slate-200 py-2.5 px-3">Ученик</th>
-                            <th class="border border-slate-200 py-2.5 px-2.5 text-center">Класс</th>
-                            <th class="border border-slate-200 py-2.5 px-2.5 text-center">Дата / Время</th>
-                            <th class="border border-slate-200 py-2.5 px-2.5 text-center">Вариант</th>
-                            <th class="border border-slate-200 py-2.5 px-2.5 text-center bg-emerald-50 text-emerald-900">Балл</th>
-                            <th class="border border-slate-200 py-2.5 px-2 text-center">8.2.2.1</th>
-                            <th class="border border-slate-200 py-2.5 px-2 text-center">8.2.2.2</th>
-                            <th class="border border-slate-200 py-2.5 px-2 text-center">8.2.2.3</th>
-                            <th class="border border-slate-200 py-2.5 px-2 text-center">8.3.3.1</th>
-                            <th class="border border-slate-200 py-2.5 px-2 text-center">8.3.2.1</th>
-                            <th class="border border-slate-200 py-2.5 px-2.5 text-center">Контроль</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        ${records.map(r => {
-                            const pctBadge = r.percentage >= 85 ? 'bg-emerald-100 text-emerald-800' : (r.percentage >= 60 ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800');
-                            const violBadge = r.violations === 0
-                                ? '<span class="text-emerald-700 font-semibold">0/3</span>'
-                                : `<span class="px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 font-bold">${r.violations}/3</span>`;
-                            return `
-                                <tr class="hover:bg-slate-50">
-                                    <td class="border border-slate-200 py-2 px-3 font-semibold text-slate-900">${r.studentName}</td>
-                                    <td class="border border-slate-200 py-2 px-2.5 text-center">${r.studentClass}</td>
-                                    <td class="border border-slate-200 py-2 px-2.5 text-center font-mono text-xs text-slate-500">${r.dateFormatted}<br><span class="text-[11px]">(${r.timeSpent})</span></td>
-                                    <td class="border border-slate-200 py-2 px-2.5 text-center font-mono text-xs">${r.variantCode}</td>
-                                    <td class="border border-slate-200 py-2 px-2.5 text-center font-bold">
-                                        ${r.score} / 20 <span class="ml-1 px-1.5 py-0.5 rounded text-xs ${pctBadge}">${r.percentage}%</span>
-                                    </td>
-                                    <td class="border border-slate-200 py-2 px-2 text-center font-mono text-xs">${r.obj1}/4</td>
-                                    <td class="border border-slate-200 py-2 px-2 text-center font-mono text-xs">${r.obj2}/4</td>
-                                    <td class="border border-slate-200 py-2 px-2 text-center font-mono text-xs">${r.obj3}/4</td>
-                                    <td class="border border-slate-200 py-2 px-2 text-center font-mono text-xs">${r.obj4}/4</td>
-                                    <td class="border border-slate-200 py-2 px-2 text-center font-mono text-xs">${r.obj5}/4</td>
-                                    <td class="border border-slate-200 py-2 px-2.5 text-center text-xs">${violBadge}</td>
-                                </tr>
-                            `;
-                        }).join('')}
-                    </tbody>
-                </table>
-            `;
-        };
-
-        function exportJournalCSV() {
-            const records = window.savedResultsList || [];
-            if (records.length === 0) return;
-
-            const headers = ["Учитель", "ФИО ученика", "Класс", "Дата и время", "Вариант", "Затрачено времени", "Баллы (из 20)", "Процент (%)", "8.2.2.1", "8.2.2.2", "8.2.2.3", "8.3.3.1", "8.3.2.1", "Нарушения вкладок"];
-            const rows = records.map(r => [
-                `"${TEACHER_EMAIL}"`,
-                `"${(r.studentName || '').replace(/"/g, '""')}"`,
-                `"${r.studentClass}"`,
-                `"${r.dateFormatted}"`,
-                `"${r.variantCode}"`,
-                `"${r.timeSpent}"`,
-                r.score, r.percentage, r.obj1, r.obj2, r.obj3, r.obj4, r.obj5, r.violations
-            ]);
-
-            const csvContent = "\uFEFF" + [headers.join(";"), ...rows.map(e => e.join(";"))].join("\n");
-            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `СОР2_Информатика_8класс_${new Date().toISOString().slice(0, 10)}.csv`;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-        }
 
         function startTimer() {
             clearInterval(timerInterval);
             updateTimerDisplay();
             timerInterval = setInterval(() => {
-                timeRemaining--;
+                timeRemaining = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
                 updateTimerDisplay();
                 if (timeRemaining <= 0) { clearInterval(timerInterval); submitQuiz('timeout'); }
             }, 1000);
@@ -1230,32 +913,34 @@
             }
         }
 
-        function startQuiz() {
+        function startQuiz(mode = "assessment") {
             const nameInput = document.getElementById('student-name').value.trim();
             const classSelect = document.getElementById('student-class').value;
             const errorBox = document.getElementById('start-error');
 
-            if (!nameInput) {
+            if (mode === "assessment" && (!/^[\p{L}\p{M}][\p{L}\p{M} .'’\u2010-\u2013-]{1,99}$/u.test(nameInput) || !classSelect)) {
                 errorBox.classList.remove('hidden');
-                document.getElementById('student-name').focus();
+                document.getElementById(!classSelect && nameInput ? 'student-class' : 'student-name').focus();
                 return;
             }
             errorBox.classList.add('hidden');
 
-            studentName = nameInput;
-            studentClass = classSelect;
+            quizMode = mode;
+            studentName = mode === "practice" ? "Тренировка" : nameInput;
+            studentClass = mode === "practice" ? "" : classSelect;
             variantCode = `VAR-${randInt(1000, 9999)}`;
 
             questionsData = generateUniqueTestSet();
             userAnswers = questionsData.map(q => q.type === 'matching' ? new Array(q.pairs.length).fill("") : null);
 
             timeRemaining = TOTAL_TIME_SECONDS;
+            deadline = Date.now() + TOTAL_TIME_SECONDS * 1000;
+            modelNote = "";
             currentIndex = 0;
             violationCount = 0;
-            violationLogs = [];
             isQuizActive = true;
 
-            enterFullscreenSafe();
+            if (mode === "assessment") enterFullscreenSafe();
 
             document.getElementById('start-screen').classList.add('hidden');
             document.getElementById('quiz-screen').classList.remove('hidden');
@@ -1268,7 +953,7 @@
 
             document.getElementById('header-student-info').textContent = `${studentName} (${studentClass})`;
             document.getElementById('violation-counter-header').textContent = "0";
-            document.getElementById('anticheat-pill').className = "hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold";
+            document.getElementById('anticheat-pill').className = mode === 'assessment' ? "hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold" : 'hidden';
 
             renderQuestionGrid();
             renderQuestion(0);
@@ -1279,7 +964,7 @@
         function getQuestionStatus(idx) {
             const q = questionsData[idx];
             const ans = userAnswers[idx];
-            if (q.type === 'mcq') return ans !== null ? 'complete' : 'empty';
+            if (q.type === 'mcq' || q.type === 'formula') return ans !== null ? 'complete' : 'empty';
             if (q.type === 'matching') {
                 const filledCount = ans.filter(v => v !== "").length;
                 if (filledCount === 0) return 'empty';
@@ -1290,11 +975,33 @@
 
         function evaluateQuestionCorrectness(q, ans) {
             if (q.type === 'mcq') return ans === q.correct;
+            if (q.type === 'formula') return validCostFormula(ans);
             if (q.type === 'matching') {
                 if (!Array.isArray(ans) || ans.length !== q.pairs.length) return false;
                 return q.pairs.every((p, i) => ans[i] === p.right);
             }
             return false;
+        }
+
+        function validCostFormula(answer) {
+            const compact = String(answer ?? "").replace(/\s+/g, "").toUpperCase();
+            if (!compact.startsWith("=")) return false;
+            const source = compact.slice(1);
+            const unwrap = value => {
+                while (value.startsWith("(") && value.endsWith(")")) {
+                    let depth = 0, wraps = true;
+                    for (let i = 0; i < value.length; i++) {
+                        if (value[i] === "(") depth++;
+                        if (value[i] === ")") depth--;
+                        if (depth === 0 && i < value.length - 1) { wraps = false; break; }
+                    }
+                    if (!wraps || depth !== 0) break;
+                    value = value.slice(1, -1);
+                }
+                return value;
+            };
+            const terms = unwrap(source).split("/").map(unwrap);
+            return terms.length === 2 && /^\$?A\$?2$/.test(terms[0]) && /^\$?B\$?2$/.test(terms[1]);
         }
 
         function formatPts(val) { return Number.isInteger(val) ? String(val) : val.toFixed(1); }
@@ -1308,7 +1015,10 @@
             document.getElementById('q-points-badge').textContent = `${formatPts(q.points)} балл`;
 
             const typeBadge = document.getElementById('q-type-badge');
-            if (q.type === 'matching') {
+            if (q.type === 'formula') {
+                typeBadge.textContent = 'Ввод формулы';
+                typeBadge.classList.remove('hidden');
+            } else if (q.type === 'matching') {
                 typeBadge.textContent = 'Соответствие';
                 typeBadge.classList.remove('hidden');
             } else {
@@ -1341,6 +1051,14 @@
                         </button>
                     `;
                 }).join('');
+            } else if (q.type === 'formula') {
+                optionsContainer.innerHTML = '<label for="formula-answer" class="block font-semibold mb-1">Формула для C2</label><input id="formula-answer" autocomplete="off" spellcheck="false" maxlength="80" class="w-full border rounded-xl p-3 mb-3" placeholder="Начните со знака ="><label for="model-note" class="block text-sm font-semibold mb-1">Короткое объяснение (необязательно)</label><textarea id="model-note" maxlength="280" rows="2" class="w-full border rounded-xl p-3"></textarea>';
+                const input = document.getElementById('formula-answer');
+                input.value = userAnswers[index] || "";
+                input.oninput = () => { userAnswers[index] = input.value.trim() || null; updateProgressUI(); };
+                const note = document.getElementById('model-note');
+                note.value = modelNote;
+                note.oninput = () => { modelNote = note.value.trim(); };
             } else if (q.type === 'matching') {
                 const curMatches = userAnswers[index];
                 optionsContainer.innerHTML = `
@@ -1371,6 +1089,7 @@
 
         function clearCurrentAnswer() {
             const q = questionsData[currentIndex];
+            if (q.type === "formula") modelNote = "";
             userAnswers[currentIndex] = q.type === 'matching' ? new Array(q.pairs.length).fill("") : null;
             renderQuestion(currentIndex);
             updateProgressUI();
@@ -1417,18 +1136,19 @@
 
         function closeFinishModal() { document.getElementById('finish-modal').classList.add('hidden'); }
 
-        let lastReportSummaryText = "";
+
 
         function submitQuiz(reason = 'manual') {
+            if (!isQuizActive) return;
             isQuizActive = false;
-            submissionReason = reason;
             clearInterval(timerInterval);
             closeFinishModal();
             closeDictionaryModal();
-            document.getElementById('anticheat-modal').classList.add('hidden');
             exitFullscreenSafe();
 
-            const elapsedSeconds = TOTAL_TIME_SECONDS - Math.max(0, timeRemaining);
+            timeRemaining = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+            if (!timeRemaining) reason = 'timeout';
+            const elapsedSeconds = TOTAL_TIME_SECONDS - timeRemaining;
             const mins = Math.floor(elapsedSeconds / 60);
             const secs = elapsedSeconds % 60;
             const timeFormatted = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
@@ -1457,73 +1177,36 @@
             const percentage = Math.round((totalScore / MAX_TOTAL_POINTS) * 100);
             const now = new Date();
             const dateFormatted = now.toLocaleDateString('ru-RU') + ' ' + now.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
-            const attemptId = `${Date.now()}_${variantCode}_${Math.random().toString(36).slice(2, 7)}`;
-
-            const resultRecordForSave = {
-                attemptId, teacherEmail: TEACHER_EMAIL, studentName, studentClass, variantCode,
-                score: totalScore, maxScore: MAX_TOTAL_POINTS, percentage, timeSpent: timeFormatted, violations: violationCount,
-                obj1: objectivesStats["8.2.2.1"].earnedPts,
-                obj2: objectivesStats["8.2.2.2"].earnedPts,
-                obj3: objectivesStats["8.2.2.3"].earnedPts,
-                obj4: objectivesStats["8.3.3.1"].earnedPts,
-                obj5: objectivesStats["8.3.2.1"].earnedPts,
-                dateFormatted, timestampMs: Date.now()
-            };
-            if (typeof window.saveResultRecord === 'function') window.saveResultRecord(resultRecordForSave);
+            const attemptId = `${Date.now()}_${variantCode}_${Math.random().toString(36).slice(2, 7).padEnd(5, "0")}`;
 
             document.getElementById('quiz-screen').classList.add('hidden');
             document.getElementById('header-quiz-controls').classList.add('hidden');
             document.getElementById('top-progress-container').classList.add('hidden');
-            document.getElementById('results-screen').classList.remove('hidden');
 
-            document.getElementById('res-student-name').textContent = `${studentName} • ${studentClass}`;
-            document.getElementById('res-variant-badge').textContent = variantCode;
-
-            let metaText = `Затраченное время: ${timeFormatted}`;
-            if (reason === 'timeout') metaText = `Время вышло (35:00) • Завершено автоматически`;
-            if (reason === 'anticheat') metaText = `ДОСРОЧНАЯ БЛОКИРОВКА (3 нарушения вкладок) • Время: ${timeFormatted}`;
-            document.getElementById('res-meta').textContent = metaText;
-            document.getElementById('res-score').textContent = formatPts(totalScore);
-
-            const pctBadge = document.getElementById('res-percent-badge');
-            pctBadge.textContent = `${percentage}%`;
-            pctBadge.className = "w-16 h-16 rounded-2xl text-white flex items-center justify-center font-extrabold text-xl shadow-lg " +
-                (percentage >= 85 ? "bg-emerald-500" : (percentage >= 60 ? "bg-amber-500" : "bg-rose-500"));
-
-            const proctorBanner = document.getElementById('res-proctor-banner');
-            const proctorIcon = document.getElementById('res-proctor-icon');
-            const proctorStatus = document.getElementById('res-proctor-status');
-            const proctorTimestamps = document.getElementById('res-proctor-timestamps');
-
-            if (violationCount === 0) {
-                proctorBanner.className = "px-6 py-3.5 bg-emerald-50 border-b border-emerald-200 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm";
-                proctorIcon.textContent = "🛡️";
-                proctorStatus.className = "font-semibold text-emerald-900";
-                proctorStatus.textContent = "Нарушений режима тестирования не зафиксировано (0/3). Результат сохранён в журнал.";
-                proctorTimestamps.textContent = "Статус: Чисто";
-            } else {
-                proctorBanner.className = "px-6 py-3.5 bg-rose-50 border-b border-rose-200 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm";
-                proctorIcon.textContent = "⚠️";
-                proctorStatus.className = "font-bold text-rose-900";
-                proctorStatus.textContent = `Зафиксировано нарушений (выход из вкладки/экрана): ${violationCount} из 3`;
-                proctorTimestamps.textContent = violationLogs.join(" | ");
+            if (quizMode === 'assessment') {
+                const objectives = Object.fromEntries(Object.entries(objectivesStats).map(([key, value]) => [key, value.earnedPts]));
+                pendingRecord = {
+                    attemptId, studentName, studentClass, variant: variantCode,
+                    score: totalScore + " / 20", percent: percentage + "%", violations: violationCount + "/3",
+                    focusEvents: violationCount, timeSpent: timeFormatted, dateFormatted, reason, objectives, modelNote,
+                    responses: questionsData.map((q, i) => {
+                        const ans = userAnswers[i];
+                        const label = q.text.replace(/<[^>]*>/g, "") + (q.formula ? " " + q.formula : "") + (q.table ? " " + q.table.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim() : "");
+                        const answer = q.type === "mcq" ? q.options[ans] : q.type === "matching"
+                            ? q.pairs.map((pair, j) => pair.left + " → " + (ans[j] || "нет ответа")).join("; ") : ans;
+                        return (i + 1) + ". " + label + "\nОтвет: " + (answer || "нет ответа");
+                    })
+                };
+                try { sessionStorage.setItem(PENDING_KEY, JSON.stringify(pendingRecord)); } catch {}
+                showReceipt(pendingRecord);
+                sendAttempt();
+                window.scrollTo({top:0});
+                return;
             }
 
-            lastReportSummaryText = [
-                `СОР№2 Информатика 8 класс РК (2 четверть, Раздел 2)`,
-                `Учитель: ${TEACHER_EMAIL}`,
-                `Ученик: ${studentName} (${studentClass})`,
-                `Вариант: ${variantCode}`,
-                `Результат: ${formatPts(totalScore)} / 20 баллов (${percentage}%)`,
-                `Время: ${timeFormatted}`,
-                `Нарушения (выход со страницы): ${violationCount}/3 ${violationLogs.length ? '[' + violationLogs.join('; ') + ']' : ''}`,
-                `Баллы по целям ГОСО РК:`,
-                `• 8.2.2.1 (Математические функции): ${formatPts(objectivesStats["8.2.2.1"].earnedPts)} / 4 б.`,
-                `• 8.2.2.2 (Логические функции): ${formatPts(objectivesStats["8.2.2.2"].earnedPts)} / 4 б.`,
-                `• 8.2.2.3 (Статистические функции): ${formatPts(objectivesStats["8.2.2.3"].earnedPts)} / 4 б.`,
-                `• 8.3.3.1 (ИИ и признаки данных): ${formatPts(objectivesStats["8.3.3.1"].earnedPts)} / 4 б.`,
-                `• 8.3.2.1 (Моделирование процессов): ${formatPts(objectivesStats["8.3.2.1"].earnedPts)} / 4 б.`
-            ].join("\n");
+            document.getElementById('results-screen').classList.remove('hidden');
+            document.getElementById('res-meta').textContent = "Затрачено: " + timeFormatted + ". Результат никуда не отправлен.";
+            document.getElementById('res-score').textContent = formatPts(totalScore);
 
             const breakdownContainer = document.getElementById('objectives-breakdown');
             breakdownContainer.innerHTML = Object.entries(objectivesStats).map(([code, stat]) => {
@@ -1548,19 +1231,6 @@
             document.getElementById('wrong-count').textContent = totalWrongQuestions;
             renderReviewList('all');
             window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function copyTeacherReport() {
-            const tempTextarea = document.createElement('textarea');
-            tempTextarea.value = lastReportSummaryText;
-            document.body.appendChild(tempTextarea);
-            tempTextarea.select();
-            document.execCommand('copy');
-            document.body.removeChild(tempTextarea);
-            const label = document.getElementById('copy-report-text');
-            const original = label.textContent;
-            label.textContent = "Скопировано!";
-            setTimeout(() => { label.textContent = original; }, 2500);
         }
 
         function filterReview(mode) {
@@ -1616,6 +1286,8 @@
                             </div>
                         </div>
                     `;
+                } else if (q.type === 'formula') {
+                    comparisonBlock = '<div class="text-sm mt-2">Ожидаемая формула: <code>=A2/B2</code></div>';
                 } else if (q.type === 'matching') {
                     comparisonBlock = `
                         <div class="space-y-2 pt-2 text-xs sm:text-sm">
@@ -1658,11 +1330,12 @@
         }
 
         function restartQuiz() {
+            document.getElementById("student-name").value = "";
+            document.getElementById("student-class").value = "";
             isQuizActive = false;
             timeRemaining = TOTAL_TIME_SECONDS;
             currentIndex = 0;
             violationCount = 0;
-            violationLogs = [];
 
             const badgeEl = document.getElementById('timer-badge');
             badgeEl.className = "flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 border border-slate-200 font-mono font-bold text-slate-800 text-sm sm:text-base";
@@ -1671,6 +1344,17 @@
             document.getElementById('results-screen').classList.add('hidden');
             document.getElementById('start-screen').classList.remove('hidden');
         }
+        document.addEventListener("DOMContentLoaded", () => {
+            try {
+                const stored = JSON.parse(sessionStorage.getItem(PENDING_KEY) || "null");
+                if (!stored?.attemptId) return;
+                pendingRecord = stored;
+                legacyAttempted = true;
+                document.getElementById("start-screen").classList.add("hidden");
+                showReceipt(stored);
+                syncMessage("Подтверждения нет. Скачайте копию или, если доступно, повторите отправку.", "unconfirmed");
+            } catch {}
+        });
     </script>
 </body>
 </html>
